@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Root app background for consistent dark theme */
+html,
+body,
+#root {
+  background-color: #08172a;
+}

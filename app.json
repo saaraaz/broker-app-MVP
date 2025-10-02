@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "eivan-app",
+    "slug": "eivan-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/branding/eivan-logo.png",
+    "scheme": "eivanapp",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/branding/eivan-logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#08172a"
+    },
+    "backgroundColor": "#08172a",
+    "ios": {
+      "supportsTablet": true,
+      "splash": {
+        "image": "./assets/branding/eivan-logo.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#08172a"
+      },
+      "bundleIdentifier": "com.anonymous.eivanapp"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/branding/eivan-logo.png",
+        "backgroundColor": "#08172a"
+      },
+      "splash": {
+        "image": "./assets/branding/eivan-logo.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#08172a"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.anonymous.eivanapp"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

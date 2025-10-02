@@ -1,0 +1,55 @@
+{
+  "//": "── Formatting & Linting (project-specific) ──",
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+
+  "//2": "── Tailwind / NativeWind hints ───────────────────────",
+  "tailwindCSS.emmetCompletions": true,
+  "tailwindCSS.experimental.classRegex": [
+    "tw`([^`]*)",
+    "tw\\.[^`]+`([^`]*)",
+    "cn\\(([^)]*)\\)"
+  ],
+  "editor.quickSuggestions": { "strings": true },
+
+  "//3": "── TypeScript / JS (repo standards) ─────────────────────",
+  "javascript.suggest.autoImports": true,
+  "typescript.suggest.autoImports": true,
+  "typescript.tsserver.experimental.enableProjectDiagnostics": false,
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+
+  "//4": "── Expo / RN QoL ─────────────────────────",
+  "react-native.tools.showUserTips": false,
+
+  "//5": "── Search & Watch perf (ignore caches/build) ────────────",
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.expo": true,
+    "**/.expo-shared": true,
+    "**/dist": true,
+    "**/web-build": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/.expo/**": true,
+    "**/.expo-shared/**": true,
+    "**/dist/**": true,
+    "**/web-build/**": true
+  },
+
+  "//6": "── UI comfort ───────────────────────────────",
+  "workbench.startupEditor": "none",
+  "explorer.compactFolders": false
+}

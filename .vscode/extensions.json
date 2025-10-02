@@ -1,0 +1,16 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "expo.vscode-expo-tools",
+    "msjsdiag.vscode-react-native",
+    "bradlc.vscode-tailwindcss",
+    "gruntfuggly.todo-tree",
+    "eamodio.gitlens",
+    "usernamehw.errorlens",
+    "christian-kohler.path-intellisense",
+    "rangav.vscode-thunder-client",
+    "mikestead.dotenv",
+    "vscode-icons-team.vscode-icons"
+  ]
+}

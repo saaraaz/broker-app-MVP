@@ -1,0 +1,91 @@
+# Project: Eivan Properties – Mobile App (Expo, React Native, TypeScript)
+
+## Read these before any change
+
+- .cursorrules (this file)
+- /reference/product-brief.md
+- /reference/branding.md
+- /reference/best-practices.md
+
+## Tech & Libraries (must respect)
+
+- Expo SDK 53
+- Routing: Expo Router with app/ file-based routes (do NOT create parallel route trees elsewhere)
+- TypeScript strict
+- Styling: NativeWind + Tailwind (nativewind/preset + metro integration; global.css imported in app/\_layout.tsx)
+- Images: expo-image (with cssInterop registration for NativeWind - see src/lib/nativewind-setup.ts)
+- Icons: lucide-react-native
+- Fonts: loaded via expo-font (PlayfairDisplay_600SemiBold, CormorantGaramond_400Regular)
+
+## Project structure
+
+- Routes/screens live ONLY under app/ (e.g., app/(tabs)/search/index.tsx)
+- Shared code under src/:
+  - src/components (reusable UI)
+  - src/hooks (custom hooks)
+  - src/types (shared types; e.g., Property)
+  - src/theme (tokens.ts, etc.)
+  - (Optional) src/features/<name> for non-route logic only — never route files
+- Keep tailwind.config.js colors/fonts in sync with src/theme/tokens.ts
+
+## Code style & performance
+
+- Prettier + ESLint; no implicit any; clean TypeScript types
+- Prefer FlatList for lists; stable keyExtractor; memoize list rows as needed
+- Use expo-image with contentFit="cover" and caching for all property/listing imagery (cards, details gallery, thumbnails).
+- expo-image requires cssInterop registration with NativeWind (done in src/lib/nativewind-setup.ts) to use className props.
+- No web-only CSS; use NativeWind classnames or RN styles only
+
+## Theming & design
+
+- Use only brand tokens: Tailwind classes (e.g., text-eivan-gold) or theme tokens from src/theme/tokens.ts
+- Never hardcode hex colors or font names in components
+- Maintain luxury, dark/gold aesthetic and serif display headings
+
+## Accessibility
+
+- Every tappable gets accessibilityLabel and ≥ 48dp touch target
+- Maintain legible contrast on dark backgrounds
+- Prepare for future RTL (avoid hardcoded LTR-only paddings/margins that break with direction)
+
+## Security & privacy
+
+- Do NOT hardcode secrets or API keys; use env placeholders (to be wired later)
+- HTTPS only for any network calls (when added)
+- Store tokens/secure data in Expo SecureStore (never AsyncStorage)
+- No PII in logs; strip debug-only logs from production builds
+- Do not add third-party trackers/analytics unless explicitly requested
+
+## Process & guardrails
+
+- One step at a time; wait for explicit confirmation before proceeding
+- When asked to "create/update files," provide full, runnable files with imports (no partial diffs)
+- Keep diffs minimal and scoped to the current milestone
+- Do not modify existing classNames unless explicitly asked
+- Use Expo-friendly APIs only; no platform-native modules unless requested
+- If backend is unclear, create typed mock services data only
+- During code review, audit that new tappables include accessibilityLabel and meet ≥48dp hit targets.
+
+## AI Collaboration Workflow
+
+### File Change Implementation Process
+
+- **For ALL file changes (single or multi-file):**
+  - 📋 Present Complete Plan: List all files to be created/modified with brief descriptions
+  - 🎯 Explain the Rationale: Why these specific files are needed
+  - 📝 Update Todo List: Show progress transparently
+  - ⚡ Implement Immediately: Apply all changes without waiting for approval
+  - ⏱️ Wait for Acceptance: User will accept/reject completed changes
+
+### Git Workflow
+
+- Remind user to commit after each milestone completion or when logical to commit
+- Suggest commit messages following existing pattern:
+  - `feat:` for new features/functionality
+  - `chore:` for setup, refactoring, or maintenance
+  - `fix:` for bug fixes
+  - Examples: "feat: add PropertyCard component with Eivan branding", "chore: setup search screen with mock data"
+
+## Testing (later milestone)
+
+- Jest or Vitest + @testing-library/react-native once the Details screen exists
