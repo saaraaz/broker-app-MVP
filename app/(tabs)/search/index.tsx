@@ -28,7 +28,6 @@ import {
 } from "@/src/components/filter";
 import { SortModal } from "@/src/components/sort";
 import { PropertyMapView } from "@/src/components/map";
-import { SaveToListModal, CreateListModal } from "@/src/components/saved";
 import EivanButton from "@/src/components/EivanButton";
 import EivanChip from "@/src/components/EivanChip";
 import {
@@ -128,16 +127,10 @@ export default function SearchScreen() {
 
   const { location } = useFilterStore();
   const {
-    saveProperty,
     removeProperty,
     isPropertySaved,
     getSavedPropertyList,
-    isCreateListModalVisible,
-    isSaveToListModalVisible,
-    currentPropertyToSave,
     openSaveToListModal,
-    closeSaveToListModal,
-    closeCreateListModal,
   } = useSavedStore();
 
   // Sync local UI state with store state for search modal
@@ -220,13 +213,6 @@ export default function SearchScreen() {
     } else {
       // Save property - always open modal to let user choose list
       openSaveToListModal(property);
-    }
-  };
-
-  const handleSaveToList = (listId: string) => {
-    if (currentPropertyToSave) {
-      saveProperty(currentPropertyToSave, listId);
-      closeSaveToListModal();
     }
   };
 
@@ -702,29 +688,6 @@ export default function SearchScreen() {
         visible={isSortModalVisible}
         onClose={() => setSortModalVisible(false)}
         anchorRef={sortButtonRef}
-      />
-
-      {/* Save To List Modal */}
-      <SaveToListModal
-        visible={isSaveToListModalVisible}
-        onClose={closeSaveToListModal}
-        property={currentPropertyToSave}
-        onSave={handleSaveToList}
-      />
-
-      {/* Create List Modal (rendered at top level to avoid nesting issues) */}
-      <CreateListModal
-        visible={isCreateListModalVisible}
-        onClose={closeCreateListModal}
-        onListCreated={(newListId) => {
-          // Auto-save property to newly created list
-          if (currentPropertyToSave) {
-            saveProperty(currentPropertyToSave, newListId);
-          }
-          // Close both modals and clear property
-          closeCreateListModal();
-          closeSaveToListModal();
-        }}
       />
     </SafeAreaView>
   );

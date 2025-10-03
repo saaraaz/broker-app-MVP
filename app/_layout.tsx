@@ -4,6 +4,7 @@ import { Stack } from "expo-router";
 import { View } from "react-native";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient, useSetupQueryClient } from "@/src/lib/queryClient";
+import GlobalModals from "@/src/components/GlobalModals";
 
 function RootLayoutContent() {
   // 🚀 Setup React Native specific query client behavior
@@ -12,6 +13,7 @@ function RootLayoutContent() {
   return (
     <View className="flex-1 bg-navy">
       <Stack screenOptions={{ headerShown: false }} />
+      <GlobalModals />
     </View>
   );
 }

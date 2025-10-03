@@ -170,8 +170,8 @@ export const useSavedStore = create<SavedStore>()(
               const updatedLists = [...state.savedLists, newList];
               return {
                 savedLists: updatedLists,
-                // Set as default if it's the first list
-                defaultListId: state.defaultListId || newList.id,
+                // Always set newly created list as default
+                defaultListId: newList.id,
               };
             },
             false,

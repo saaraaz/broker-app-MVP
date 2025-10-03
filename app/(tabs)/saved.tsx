@@ -5,15 +5,10 @@ import { Plus } from "lucide-react-native";
 import { router } from "expo-router";
 import { colors } from "@/src/theme/tokens";
 import { useSavedStore, SavedList } from "@/src/stores/savedStore";
-import { CreateListModal, PropertyThumbnailGrid } from "@/src/components/saved";
+import { PropertyThumbnailGrid } from "@/src/components/saved";
 
 export default function SavedScreen() {
-  const {
-    savedLists,
-    isCreateListModalVisible,
-    openCreateListModal,
-    closeCreateListModal,
-  } = useSavedStore();
+  const { savedLists, openCreateListModal } = useSavedStore();
   const [selectedTab, setSelectedTab] = useState<"saved" | "alerts">("saved");
 
   const handleListPress = (list: SavedList) => {
@@ -159,12 +154,6 @@ export default function SavedScreen() {
           </View>
         )}
       </View>
-
-      {/* Create List Modal */}
-      <CreateListModal
-        visible={isCreateListModalVisible}
-        onClose={closeCreateListModal}
-      />
     </SafeAreaView>
   );
 }
