@@ -1,5 +1,7 @@
 # 🔍 Testing & Security Checklist
 
+- \*\*\* Remind me when is a good time to switch to an Expo Development build as opposed to Expo go server!
+
 ## 📱 Device Testing Required
 
 ### Cross-Device Compatibility

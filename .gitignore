@@ -63,5 +63,12 @@ pnpm-debug.log*
 # Kotlin (Android specific)
 .kotlin/
 
+# Documentation (internal notes)
+docs/
+
+# AI collaboration / project management
+.cursorrules
+REMINDERS.md
+
 # Misc
 *.orig.*

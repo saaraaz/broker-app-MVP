@@ -65,11 +65,9 @@ export default function SignUpLoginModal({
       visible={visible}
       onClose={onClose}
       title="Sign up or log in"
-      positioning="page-sheet"
+      positioning="bottom-sheet"
       showHeader={true}
       showFooter={false}
-      closeButtonPosition="left"
-      closeButtonText="Cancel"
     >
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
