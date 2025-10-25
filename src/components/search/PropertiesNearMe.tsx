@@ -13,6 +13,7 @@ export default function PropertiesNearMe({
   return (
     <View className="px-4 py-4 mb-4 border-b border-gray-200">
       <Pressable
+        testID="properties-near-me-button"
         className="flex-row items-center"
         onPress={onSelectLocation}
         accessibilityRole="button"

@@ -23,6 +23,7 @@ interface PropertyCardProps {
   isSaved?: boolean;
   showMoveButton?: boolean;
   moveButtonRef?: React.RefObject<View | null>;
+  testID?: string;
 }
 
 const PropertyCard = memo(
@@ -34,6 +35,7 @@ const PropertyCard = memo(
     isSaved = false,
     showMoveButton = false,
     moveButtonRef,
+    testID,
   }: PropertyCardProps) => {
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const screenWidth = Dimensions.get("window").width;
@@ -68,6 +70,7 @@ const PropertyCard = memo(
 
     return (
       <View
+        testID={testID}
         className="mb-4 mx-4 bg-slate rounded-xl overflow-hidden border border-gold-alpha"
         style={{
           shadowColor: "#000",
@@ -112,6 +115,7 @@ const PropertyCard = memo(
             {showMoveButton && (
               <View ref={moveButtonRef}>
                 <Pressable
+                  testID={testID ? `${testID}-move-button` : undefined}
                   onPress={handleMovePress}
                   accessibilityRole="button"
                   accessibilityLabel="Move to another list"
@@ -125,6 +129,7 @@ const PropertyCard = memo(
 
             {/* Heart Button */}
             <Pressable
+              testID={testID ? `${testID}-heart-button` : undefined}
               onPress={handleHeartPress}
               accessibilityRole="button"
               accessibilityLabel={
@@ -220,6 +225,7 @@ const PropertyCard = memo(
 
         {/* Content */}
         <Pressable
+          testID={testID ? `${testID}-content` : undefined}
           onPress={handleCardPress}
           accessibilityRole="button"
           accessibilityLabel={`Property: ${property.title}, ${formatPrice(

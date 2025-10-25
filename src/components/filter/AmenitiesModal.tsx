@@ -204,6 +204,10 @@ export default function AmenitiesModal({
 
     return (
       <EivanButton
+        testID={`amenity-${amenity
+          .toLowerCase()
+          .replace(/\s+/g, "-")
+          .replace(/\//g, "-")}`}
         title={amenity}
         variant="selection-secondary"
         size="md"
@@ -251,6 +255,7 @@ export default function AmenitiesModal({
 
   return (
     <Modal
+      testID="amenities-modal"
       visible={visible}
       animationType="slide"
       presentationStyle="pageSheet"
@@ -280,6 +285,7 @@ export default function AmenitiesModal({
               <View className="flex-row items-center rounded-lg px-4 py-3 border bg-white border-gray-300 flex-1">
                 <Search size={20} color={colors.muted} />
                 <TextInput
+                  testID="amenities-search-input"
                   ref={searchInputRef}
                   className="flex-1 ml-3 text-gray-800 font-body text-base"
                   placeholder="Search amenities..."
@@ -292,6 +298,7 @@ export default function AmenitiesModal({
               </View>
               {showCancelButton && (
                 <EivanButton
+                  testID="amenities-search-cancel-button"
                   title="Cancel"
                   variant="action-secondary"
                   size="lg"
@@ -359,6 +366,7 @@ export default function AmenitiesModal({
               {/* Clear button - shown if there are selections */}
               {hasAnySelection ? (
                 <EivanButton
+                  testID="amenities-clear-button"
                   title="Clear"
                   variant="action-secondary"
                   size="lg"
@@ -372,6 +380,7 @@ export default function AmenitiesModal({
               {/* Show results button - always shown when input is NOT focused */}
               {!isSearchFocused && (
                 <EivanButton
+                  testID="amenities-apply-button"
                   title={
                     dynamicPropertyCount === 0
                       ? "No properties available"

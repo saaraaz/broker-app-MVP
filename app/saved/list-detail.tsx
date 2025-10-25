@@ -179,6 +179,7 @@ export default function ListDetailScreen() {
     item: { property: Property; savedAt: Date };
   }) => (
     <PropertyCard
+      testID={`saved-property-card-${item.property.id}`}
       property={item.property}
       onPress={handlePropertyPress}
       onHeartPress={handleHeartPress}
@@ -197,6 +198,7 @@ export default function ListDetailScreen() {
       <View className="px-4 py-4 bg-white">
         <View className="flex-row items-center justify-between">
           <EivanButton
+            testID="back-button"
             title="Back"
             variant="action-secondary"
             size="lg"
@@ -213,6 +215,7 @@ export default function ListDetailScreen() {
           </Text>
           <View ref={menuButtonRef}>
             <TouchableOpacity
+              testID="list-options-button"
               onPress={() => setOptionsMenuVisible(true)}
               className="p-2 -mr-2"
               accessibilityLabel="List options"
@@ -229,6 +232,7 @@ export default function ListDetailScreen() {
         <View className="flex-row justify-end px-4 pt-4 pb-4">
           <View ref={sortButtonRef}>
             <EivanButton
+              testID="list-sort-button"
               title={currentSort}
               variant="action-primary"
               size="md"

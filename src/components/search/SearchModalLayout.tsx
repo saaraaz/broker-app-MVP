@@ -59,6 +59,7 @@ export default function SearchModalLayout({
       {/* Header */}
       <View className="px-2 py-0 flex-row items-center">
         <EivanButton
+          testID="search-modal-cancel-button"
           title="Cancel"
           variant="action-secondary"
           size="lg"
@@ -76,6 +77,7 @@ export default function SearchModalLayout({
         >
           <Search size={20} color={colors.muted} />
           <TextInput
+            testID="search-modal-input"
             ref={searchInputRef}
             className="flex-1 ml-3 text-gray-800 font-body text-base"
             placeholder="City, area or building"
@@ -88,6 +90,7 @@ export default function SearchModalLayout({
           />
           {searchQuery.length > 0 && (
             <Pressable
+              testID="search-modal-clear-button"
               onPress={() => onSearchQueryChange("")}
               className="w-6 h-6 bg-gray rounded-full items-center justify-center"
               accessibilityRole="button"
@@ -105,6 +108,9 @@ export default function SearchModalLayout({
           <View className="flex-row gap-3">
             {["Dubai", "Abu Dhabi", "Sharjah"].map((city) => (
               <EivanButton
+                testID={`city-filter-${city
+                  .toLowerCase()
+                  .replace(/\s+/g, "-")}`}
                 key={city}
                 title={city}
                 variant="selection-light"
@@ -127,6 +133,7 @@ export default function SearchModalLayout({
           <View className="flex-row flex-wrap gap-3">
             {selectedSearchTerms.map((term, index) => (
               <EivanChip
+                testID={`search-term-chip-${index}`}
                 key={`${term}-${index}`}
                 title={term}
                 size="sm"
@@ -148,6 +155,7 @@ export default function SearchModalLayout({
       {/* Bottom Button */}
       <View className="px-6 py-6">
         <EivanButton
+          testID="search-modal-show-properties-button"
           title={
             propertyCount === 0
               ? "No properties available"

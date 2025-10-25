@@ -46,6 +46,7 @@ export default function CreateListModal({
 
   return (
     <ModalLayout
+      testID="create-list-modal"
       visible={visible}
       onClose={handleClose}
       title="Create a new list"
@@ -62,6 +63,7 @@ export default function CreateListModal({
 
         <View className="relative">
           <TextInput
+            testID="create-list-name-input"
             ref={inputRef}
             value={listName}
             onChangeText={setListName}

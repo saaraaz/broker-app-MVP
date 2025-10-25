@@ -37,6 +37,7 @@ interface EivanButtonProps {
   rightIcon?: React.ReactNode;
   disabled?: boolean;
   styleOverrides?: StyleOverrides;
+  testID?: string;
 }
 
 export default function EivanButton({
@@ -50,6 +51,7 @@ export default function EivanButton({
   rightIcon,
   disabled = false,
   styleOverrides,
+  testID,
 }: EivanButtonProps) {
   // Size configurations \
   const sizeConfig = {
@@ -135,6 +137,7 @@ export default function EivanButton({
 
   return (
     <Pressable
+      testID={testID}
       className="flex-row items-center justify-center"
       style={{
         paddingHorizontal: finalPaddingX,

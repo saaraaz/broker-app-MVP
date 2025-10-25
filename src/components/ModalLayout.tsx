@@ -41,6 +41,7 @@ interface ModalLayoutProps {
     onPress: () => void;
     accessibilityLabel?: string;
   };
+  testID?: string;
 }
 
 const SCREEN_HEIGHT = Dimensions.get("window").height;
@@ -59,6 +60,7 @@ export default function ModalLayout({
   showFooter = true,
   showResultsButton,
   clearButton,
+  testID,
 }: ModalLayoutProps) {
   const isDropdown = positioning === "dropdown";
   const [anchorPosition, setAnchorPosition] = useState<{
@@ -115,6 +117,7 @@ export default function ModalLayout({
 
   return (
     <Modal
+      testID={testID}
       visible={visible}
       animationType={isDropdown ? "fade" : "slide"}
       transparent
@@ -154,6 +157,11 @@ export default function ModalLayout({
                           {title}
                         </Text>
                         <Pressable
+                          testID={
+                            testID
+                              ? `${testID}-close-button`
+                              : "modal-close-button"
+                          }
                           onPress={onClose}
                           className="w-8 h-8 items-center justify-center"
                           accessibilityRole="button"
@@ -197,6 +205,11 @@ export default function ModalLayout({
                   <View className="flex-row justify-between items-center">
                     {clearButton ? (
                       <EivanButton
+                        testID={
+                          testID
+                            ? `${testID}-clear-button`
+                            : "modal-clear-button"
+                        }
                         title={clearButton.title}
                         variant="action-secondary"
                         size="lg"
@@ -210,6 +223,9 @@ export default function ModalLayout({
                     )}
 
                     <EivanButton
+                      testID={
+                        testID ? `${testID}-apply-button` : "modal-apply-button"
+                      }
                       title={showResultsButton.title}
                       variant="action-primary"
                       size="lg"
@@ -255,6 +271,11 @@ export default function ModalLayout({
                           {title}
                         </Text>
                         <Pressable
+                          testID={
+                            testID
+                              ? `${testID}-close-button`
+                              : "modal-close-button"
+                          }
                           onPress={onClose}
                           className="w-8 h-8 items-center justify-center"
                           accessibilityRole="button"
@@ -305,6 +326,11 @@ export default function ModalLayout({
                   <View className="flex-row justify-between items-center">
                     {clearButton ? (
                       <EivanButton
+                        testID={
+                          testID
+                            ? `${testID}-clear-button`
+                            : "modal-clear-button"
+                        }
                         title={clearButton.title}
                         variant="action-secondary"
                         size="lg"
@@ -318,6 +344,9 @@ export default function ModalLayout({
                     )}
 
                     <EivanButton
+                      testID={
+                        testID ? `${testID}-apply-button` : "modal-apply-button"
+                      }
                       title={showResultsButton.title}
                       variant="action-primary"
                       size="lg"

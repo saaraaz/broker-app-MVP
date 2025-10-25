@@ -23,6 +23,7 @@ interface EivanChipProps {
   icon?: React.ReactNode;
   disabled?: boolean;
   styleOverrides?: StyleOverrides;
+  testID?: string;
 }
 
 export default function EivanChip({
@@ -33,6 +34,7 @@ export default function EivanChip({
   icon,
   disabled = false,
   styleOverrides,
+  testID,
 }: EivanChipProps) {
   // Size configurations for chips
   const sizeConfig = {
@@ -66,6 +68,7 @@ export default function EivanChip({
 
   return (
     <Pressable
+      testID={testID}
       className="flex-row items-center justify-center"
       style={{
         paddingHorizontal: finalPaddingX,

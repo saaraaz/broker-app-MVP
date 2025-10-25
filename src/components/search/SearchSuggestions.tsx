@@ -24,6 +24,7 @@ export default function SearchSuggestions({
       <View className="px-4 py-4">
         {suggestions.map((suggestion) => (
           <Pressable
+            testID={`search-suggestion-${suggestion.id}`}
             key={suggestion.id}
             className="flex-row items-center py-3 border-b border-gray-100"
             onPress={() => onSelectSuggestion(suggestion)}

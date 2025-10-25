@@ -257,6 +257,7 @@ export default function PriceRangeModal({
 
   return (
     <ModalLayout
+      testID="price-range-modal"
       visible={visible}
       onClose={handleClose}
       maxHeight={0.8} // Need more space for slider and inputs
@@ -359,6 +360,7 @@ export default function PriceRangeModal({
       <View className="flex-row justify-between mb-8">
         <View className="flex-1 mr-4">
           <TextInput
+            testID="min-price-input"
             ref={minInputRef}
             value={minInputValue}
             onChangeText={handleMinInputChange}
@@ -386,6 +388,7 @@ export default function PriceRangeModal({
 
         <View className="flex-1 ml-4">
           <TextInput
+            testID="max-price-input"
             ref={maxInputRef}
             value={maxInputValue}
             onChangeText={handleMaxInputChange}

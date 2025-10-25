@@ -81,6 +81,9 @@ export default function PropertyTypeModal({
 
     return (
       <EivanButton
+        testID={`property-type-${propertyType
+          .toLowerCase()
+          .replace(/\s+/g, "-")}`}
         title={propertyType}
         variant="selection-secondary"
         size="md"
@@ -98,6 +101,7 @@ export default function PropertyTypeModal({
 
   return (
     <ModalLayout
+      testID="property-type-modal"
       visible={visible}
       onClose={onClose}
       maxHeight={0.8}

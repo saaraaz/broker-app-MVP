@@ -218,6 +218,7 @@ export default function SearchScreen() {
 
   const renderProperty = ({ item }: { item: Property }) => (
     <PropertyCard
+      testID={`property-card-${item.id}`}
       property={item}
       onPress={handlePropertyPress}
       onHeartPress={handleHeartPress}
@@ -228,6 +229,7 @@ export default function SearchScreen() {
   const MainFilterButton = () => {
     return (
       <EivanButton
+        testID="category-filter-button"
         title={category}
         variant="selection-dark"
         size="md"
@@ -269,6 +271,7 @@ export default function SearchScreen() {
 
     return (
       <EivanButton
+        testID={`${title.toLowerCase().replace(/\s+/g, "-")}-filter-button`}
         title={buttonTitle}
         variant="selection-dark"
         size="md"
@@ -295,6 +298,7 @@ export default function SearchScreen() {
     return (
       <View className="flex-1 px-1">
         <EivanButton
+          testID={`readiness-${title.toLowerCase()}-button`}
           title={title}
           variant="selection-secondary"
           size="sm"
@@ -315,6 +319,7 @@ export default function SearchScreen() {
       <View className="px-4 pt-4 pb-3">
         <View className="flex-row items-center">
           <Pressable
+            testID="search-bar-button"
             className="flex-1 h-12 rounded-lg bg-white border border-gray-300 px-4 flex-row items-center mr-3"
             onPress={() => setSearchModalVisible(true)}
             accessibilityRole="button"
@@ -327,6 +332,7 @@ export default function SearchScreen() {
                   {getSearchBarDisplayText(selectedCity, selectedSearchTerms)}
                 </Text>
                 <Pressable
+                  testID="clear-search-button"
                   onPress={() => {
                     setSelectedSearchTerms([]);
                     setSelectedCity(null);
@@ -347,6 +353,7 @@ export default function SearchScreen() {
           </Pressable>
           <View className="relative">
             <EivanButton
+              testID="filter-options-button"
               title=""
               variant="action-primary"
               size="md"
@@ -401,6 +408,7 @@ export default function SearchScreen() {
           {/* Clear All Button - only shown when clearable filters exist */}
           {hasClearableFilters && (
             <EivanButton
+              testID="clear-all-filters-button"
               title="Clear all"
               variant="action-secondary"
               size="md"
@@ -451,6 +459,7 @@ export default function SearchScreen() {
         </View>
         <View ref={sortButtonRef}>
           <EivanButton
+            testID="sort-button"
             title={sortBy}
             variant="action-primary"
             size="md"
@@ -478,6 +487,7 @@ export default function SearchScreen() {
       {/* Floating Map/List Toggle Button */}
       <View className="absolute bottom-10 left-0 right-0 z-10 items-center">
         <EivanButton
+          testID="view-mode-toggle-button"
           title={viewMode === "list" ? "Map" : "List"}
           variant="action-primary"
           size="lg"

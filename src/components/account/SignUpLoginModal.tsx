@@ -62,6 +62,7 @@ export default function SignUpLoginModal({
 
   return (
     <ModalLayout
+      testID="signup-login-modal"
       visible={visible}
       onClose={onClose}
       title="Sign up or log in"
@@ -102,6 +103,7 @@ export default function SignUpLoginModal({
             {/* Email Input */}
             <View className="mb-6">
               <TextInput
+                testID="email-input"
                 value={email}
                 onChangeText={setEmail}
                 onFocus={() => setIsFocused(true)}
@@ -123,6 +125,7 @@ export default function SignUpLoginModal({
 
             {/* Continue Button */}
             <EivanButton
+              testID="continue-email-button"
               title="Continue"
               variant="action-primary"
               size="lg"
@@ -141,6 +144,7 @@ export default function SignUpLoginModal({
             {/* Social Login Buttons */}
             <View className="gap-3">
               <EivanButton
+                testID="continue-google-button"
                 title="Continue with Google"
                 variant="action-secondary"
                 size="lg"
@@ -149,6 +153,7 @@ export default function SignUpLoginModal({
               />
 
               <EivanButton
+                testID="continue-apple-button"
                 title="Continue with Apple"
                 variant="action-secondary"
                 size="lg"
@@ -157,6 +162,7 @@ export default function SignUpLoginModal({
               />
 
               <EivanButton
+                testID="continue-facebook-button"
                 title="Continue with Facebook"
                 variant="action-secondary"
                 size="lg"

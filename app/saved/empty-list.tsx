@@ -81,6 +81,7 @@ export default function EmptyListScreen() {
       <View className="px-4 py-4 bg-white">
         <View className="flex-row items-center justify-between">
           <EivanButton
+            testID="back-button"
             title="Back"
             variant="action-secondary"
             size="lg"
@@ -97,6 +98,7 @@ export default function EmptyListScreen() {
           </Text>
           <View ref={menuButtonRef}>
             <TouchableOpacity
+              testID="list-options-button"
               onPress={() => setOptionsMenuVisible(true)}
               className="p-2 -mr-2"
               accessibilityLabel="List options"
@@ -132,6 +134,7 @@ export default function EmptyListScreen() {
           </Text>
 
           <EivanButton
+            testID="search-now-button"
             title="Search Now"
             variant="action-primary"
             size="lg"

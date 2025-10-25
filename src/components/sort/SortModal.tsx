@@ -26,6 +26,7 @@ export default function SortModal({
 
   return (
     <ModalLayout
+      testID="sort-modal"
       visible={visible}
       onClose={onClose}
       positioning="dropdown"
@@ -40,6 +41,11 @@ export default function SortModal({
           return (
             <View key={option}>
               <Pressable
+                testID={`sort-option-${option
+                  .toLowerCase()
+                  .replace(/\s+/g, "-")
+                  .replace(/\(/g, "")
+                  .replace(/\)/g, "")}`}
                 className="flex-row items-center justify-between py-4"
                 onPress={() => handleSortSelect(option)}
                 accessibilityRole="button"

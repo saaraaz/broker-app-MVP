@@ -40,6 +40,7 @@ export default function SavedScreen() {
         {/* Square Grid - maintains perfect aspect ratio */}
         <View className="aspect-square">
           <Pressable
+            testID={`saved-list-${item.id}`}
             onPress={() => handleListPress(item)}
             className="flex-1 bg-white rounded-xl shadow-sm"
             accessibilityRole="button"
@@ -65,6 +66,7 @@ export default function SavedScreen() {
     <View className="w-1/2 p-2">
       <View className="aspect-square">
         <Pressable
+          testID="create-new-list-button"
           onPress={openCreateListModal}
           className="flex-1 bg-white rounded-xl shadow-sm items-center justify-center p-4"
           accessibilityRole="button"
@@ -86,6 +88,7 @@ export default function SavedScreen() {
       <View className="flex-row mx-4 mt-4 mb-6">
         <View className="flex-1 flex-row bg-gray-200 rounded-lg p-1">
           <Pressable
+            testID="saved-properties-tab"
             onPress={() => setSelectedTab("saved")}
             className={`flex-1 py-3 px-4 rounded-md ${
               selectedTab === "saved" ? "bg-white shadow-sm" : ""
@@ -102,6 +105,7 @@ export default function SavedScreen() {
             </Text>
           </Pressable>
           <Pressable
+            testID="search-alerts-tab"
             onPress={() => {}} // Disabled for now
             className={`flex-1 py-3 px-4 rounded-md ${
               selectedTab === "alerts" ? "bg-white shadow-sm" : ""

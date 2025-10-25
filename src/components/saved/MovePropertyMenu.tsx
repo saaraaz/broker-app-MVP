@@ -24,6 +24,7 @@ export default function MovePropertyMenu({
 
   return (
     <ModalLayout
+      testID="move-property-menu"
       visible={visible}
       onClose={onClose}
       positioning="dropdown"
@@ -34,6 +35,7 @@ export default function MovePropertyMenu({
       <View className="py-2">
         {/* Move to another list Option */}
         <Pressable
+          testID="move-to-list-option"
           onPress={handleMove}
           className="flex-row items-center px-4 py-3 active:bg-gray-50"
           accessibilityRole="button"

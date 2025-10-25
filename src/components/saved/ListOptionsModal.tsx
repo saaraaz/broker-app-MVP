@@ -31,6 +31,7 @@ export default function ListOptionsModal({
 
   return (
     <ModalLayout
+      testID="list-options-modal"
       visible={visible}
       onClose={onClose}
       positioning="dropdown"
@@ -41,6 +42,7 @@ export default function ListOptionsModal({
       <View className="py-2">
         {/* Rename Option */}
         <Pressable
+          testID="rename-list-option"
           onPress={handleRename}
           className="flex-row items-center px-4 py-3 active:bg-gray-50"
           accessibilityRole="button"
@@ -54,6 +56,7 @@ export default function ListOptionsModal({
 
         {/* Delete Option */}
         <Pressable
+          testID="delete-list-option"
           onPress={handleDelete}
           className="flex-row items-center px-4 py-3 active:bg-gray-50"
           accessibilityRole="button"

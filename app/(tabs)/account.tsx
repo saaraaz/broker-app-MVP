@@ -73,6 +73,7 @@ export default function AccountScreen() {
     onPress?: () => void
   ) => (
     <Pressable
+      testID={`settings-${label.toLowerCase().replace(/\s+/g, "-")}`}
       onPress={onPress}
       className="flex-row items-center justify-between py-4 px-4 active:bg-gray-50"
       accessibilityRole="button"
@@ -112,6 +113,7 @@ export default function AccountScreen() {
         {/* User Profile Card */}
         <View className="mx-4 mt-4 mb-6">
           <Pressable
+            testID="profile-card-button"
             onPress={handleProfilePress}
             className="bg-white rounded-xl p-4 shadow-sm active:bg-gray-50"
             accessibilityRole="button"
@@ -252,6 +254,7 @@ export default function AccountScreen() {
         <View className="mx-4 mt-4 mb-8">
           {isAuthenticated ? (
             <EivanButton
+              testID="logout-button"
               title="Log out"
               variant="action-primary"
               size="lg"
@@ -265,6 +268,7 @@ export default function AccountScreen() {
             />
           ) : (
             <EivanButton
+              testID="signup-login-button"
               title="Sign up / Log In"
               variant="action-primary"
               size="lg"

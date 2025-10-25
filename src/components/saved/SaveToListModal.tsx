@@ -95,6 +95,7 @@ export default function SaveToListModal({
 
     return (
       <Pressable
+        testID={`save-to-list-item-${item.id}`}
         onPress={() => handleListSelect(item.id)}
         className="flex-row items-center px-4 py-4 border-b border-gray-100"
         accessibilityRole="button"
@@ -142,6 +143,7 @@ export default function SaveToListModal({
   return (
     <>
       <ModalLayout
+        testID="save-to-list-modal"
         visible={visible}
         onClose={handleClose}
         title="Save to list"

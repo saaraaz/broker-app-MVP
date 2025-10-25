@@ -22,6 +22,7 @@ export default function RecentSearches({
 
       {/* Mock Recent Search Items */}
       <Pressable
+        testID="recent-search-dubai"
         className="flex-row items-center py-3"
         onPress={() => {
           onSelectCity("Dubai");
@@ -37,6 +38,7 @@ export default function RecentSearches({
       </Pressable>
 
       <Pressable
+        testID="recent-search-downtown-dubai"
         className="flex-row items-center py-3"
         onPress={() => {
           onSelectArea("Downtown Dubai", "Dubai");

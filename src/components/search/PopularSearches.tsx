@@ -31,6 +31,7 @@ export default function PopularSearches({
           </Text>
           <View className="relative">
             <Pressable
+              testID="popular-searches-info-button"
               className="w-5 h-5 rounded-full border border-gray-400 items-center justify-center ml-2"
               onPress={onToggleInfoMessage}
               accessibilityRole="button"

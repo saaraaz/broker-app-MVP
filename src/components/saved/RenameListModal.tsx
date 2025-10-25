@@ -61,6 +61,7 @@ export default function RenameListModal({
 
   return (
     <ModalLayout
+      testID="rename-list-modal"
       visible={visible}
       onClose={handleClose}
       title="Rename"
@@ -80,6 +81,7 @@ export default function RenameListModal({
       <View className="px-4 py-6">
         <View className="relative">
           <TextInput
+            testID="rename-list-name-input"
             ref={inputRef}
             value={listName}
             onChangeText={setListName}

@@ -79,6 +79,7 @@ export default function PersonalInfoScreen() {
         </Text>
         {editable ? (
           <TextInput
+            testID={`${fieldName}-input`}
             value={value}
             onChangeText={onChangeText}
             onFocus={() => setFocusedField(fieldName)}
@@ -111,6 +112,7 @@ export default function PersonalInfoScreen() {
         {/* Header */}
         <View className="px-4 py-4 bg-white flex-row items-center justify-between">
           <EivanButton
+            testID="back-to-account-button"
             title="My Account"
             variant="action-secondary"
             size="lg"
@@ -164,6 +166,7 @@ export default function PersonalInfoScreen() {
           {/* Delete Account Button */}
           <View className="mx-4 mt-8">
             <EivanButton
+              testID="delete-account-button"
               title="DELETE MY ACCOUNT"
               variant="action-secondary"
               size="lg"

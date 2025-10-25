@@ -69,6 +69,7 @@ export default function CategoryModal({
 
     return (
       <EivanButton
+        testID={`category-${category.toLowerCase().replace(/\s+/g, "-")}`}
         title={category}
         variant="selection-secondary"
         size="md"
@@ -85,6 +86,7 @@ export default function CategoryModal({
 
   return (
     <ModalLayout
+      testID="category-modal"
       visible={visible}
       onClose={onClose}
       header={
@@ -127,6 +129,7 @@ export default function CategoryModal({
           View commercial properties only
         </Text>
         <Switch
+          testID="commercial-only-toggle"
           value={tempViewCommercialOnly}
           onValueChange={setTempViewCommercialOnly}
           trackColor={{

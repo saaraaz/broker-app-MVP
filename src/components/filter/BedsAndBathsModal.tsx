@@ -127,6 +127,7 @@ export default function BedsAndBathsModal({
 
     return (
       <EivanButton
+        testID={`bedroom-${bedroom.toLowerCase()}`}
         title={bedroom}
         variant="selection-secondary"
         size="md"
@@ -150,6 +151,7 @@ export default function BedsAndBathsModal({
 
     return (
       <EivanButton
+        testID={`bathroom-${bathroom.toLowerCase().replace("+", "plus")}`}
         title={bathroom}
         variant="selection-secondary"
         size="md"
@@ -172,6 +174,7 @@ export default function BedsAndBathsModal({
 
   return (
     <ModalLayout
+      testID="beds-baths-modal"
       visible={visible}
       onClose={onClose}
       maxHeight={0.8}
