@@ -335,7 +335,7 @@ export const useSavedStore = create<SavedStore>()(
         // Emergency function to clear corrupted storage
         clearStorage: async () => {
           try {
-            await AsyncStorage.removeItem("eivan-saved-storage");
+            await AsyncStorage.removeItem("broker-saved-storage");
             set({ savedLists: [], defaultListId: null }, false, "clearStorage");
           } catch (error) {
             console.error("Failed to clear storage:", error);
@@ -387,7 +387,7 @@ export const useSavedStore = create<SavedStore>()(
         },
       }),
       {
-        name: "eivan-saved-storage", // Unique name for this store
+        name: "broker-saved-storage", // Unique name for this store
         storage: {
           getItem: async (name: string) => {
             const str = await AsyncStorage.getItem(name);

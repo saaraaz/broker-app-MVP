@@ -1,4 +1,4 @@
-# Branding (Eivan Properties)
+# Branding Guidelines (White-Label Real Estate App)
 
 ## Colors
 
@@ -43,7 +43,7 @@
 
 **Font System:**
 
-- **All text:** System fonts (matches website: ui-sans-serif, system-ui, sans-serif)
+- **All text:** System fonts for optimal performance across platforms
   - iOS: San Francisco
   - Android: Roboto
   - Web: Browser default sans-serif
@@ -124,7 +124,7 @@
 
 ## Imagery
 
-- **Style:** Luxury, Dubai skyline
+- **Style:** Configurable per agency (default: luxury real estate aesthetic)
 - **Implementation:** expo-image with caching
 - **Content Fit:** `contentFit="cover"`
 - **Performance:** Cached images for smooth scrolling
@@ -140,9 +140,11 @@
 
 **File Structure:**
 
-- `src/theme/tokens.ts` - Single source of truth for all design tokens
+- `src/theme/tokens.ts` - Default theme tokens (current implementation)
+- `src/theme/defaults.ts` - Default theme structure for white-label
+- `src/types/theme.ts` - TypeScript interfaces for agency theming
 - `tailwind.config.js` - Mirrors tokens for NativeWind classes
-- Keep both files synchronized
+- Keep all files synchronized
 
 **Usage:**
 
@@ -150,8 +152,15 @@
 - **NativeWind:** Use Tailwind classes (e.g., `text-gold`, `bg-navy`)
 - **Consistency:** Always use tokens, never hardcode values
 
+**White-Label Architecture:**
+
+- Default theme uses luxury navy & gold aesthetic
+- Agency-specific themes stored in database (`agencies.settings` JSONB field)
+- Theme structure defined in `src/types/theme.ts`
+- See `src/theme/defaults.ts` for complete theme specification
+
 ## Visual References
 
-- See screenshots in `/reference/branding/screens` (site hero, contact, property cards)
-- Design system based on Eivan Properties website
-- Luxury real estate aesthetic with Dubai focus
+- See screenshots in `/reference/branding/screens` for UI reference
+- Default aesthetic: Professional luxury real estate (navy/gold)
+- Can be customized per agency via database configuration

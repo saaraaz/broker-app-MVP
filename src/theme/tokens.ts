@@ -1,9 +1,15 @@
-// Centralized design tokens for Eivan App
-// Use these in JS/TS (StyleSheet, inline styles, config).
-// For Tailwind/NativeWind classnames, keep tailwind.config.js in sync.
+/**
+ * Centralized design tokens for Broker App
+ * 
+ * These are the DEFAULT theme values used throughout the app.
+ * For white-label theming, see src/types/theme.ts and src/theme/defaults.ts
+ * 
+ * Note: Keep tailwind.config.js in sync with these values.
+ */
 
 export const colors = {
-  // Based on your company website colors
+  // Configurable brand colors for white-label deployment
+  // Default: Luxury real estate aesthetic (navy & gold)
   navy: "#08172a", // Dark backgrounds, primary text on light
   slate: "#1A2332", // Cards/modals on dark screens
   "gold-alpha": "#cda75933", // Chips/selected states
@@ -27,7 +33,7 @@ export const colors = {
 } as const;
 
 export const fonts = {
-  // Using system fonts to match Eivan Properties website (ui-sans-serif, system-ui, sans-serif)
+  // System fonts for optimal cross-platform performance
   heading: "System", // San Francisco (iOS), Roboto (Android)
   body: "System", // San Francisco (iOS), Roboto (Android)
 } as const;

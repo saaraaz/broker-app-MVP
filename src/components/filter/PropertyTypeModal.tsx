@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { View, Text, TouchableOpacity } from "react-native";
 import { X } from "lucide-react-native";
 import ModalLayout from "@/src/components/ModalLayout";
-import EivanButton from "@/src/components/EivanButton";
+import BrokerButton from "@/src/components/BrokerButton";
 import { colors } from "@/src/theme/tokens";
 import { PropertyType } from "@/src/types";
 
@@ -80,7 +80,7 @@ export default function PropertyTypeModal({
     const isSelected = tempSelectedType === propertyType;
 
     return (
-      <EivanButton
+      <BrokerButton
         testID={`property-type-${propertyType
           .toLowerCase()
           .replace(/\s+/g, "-")}`}

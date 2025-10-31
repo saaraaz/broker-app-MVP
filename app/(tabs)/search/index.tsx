@@ -28,8 +28,8 @@ import {
 } from "@/src/components/filter";
 import { SortModal } from "@/src/components/sort";
 import { PropertyMapView } from "@/src/components/map";
-import EivanButton from "@/src/components/EivanButton";
-import EivanChip from "@/src/components/EivanChip";
+import BrokerButton from "@/src/components/BrokerButton";
+import BrokerChip from "@/src/components/BrokerChip";
 import {
   SearchModalLayout,
   SearchSuggestions,
@@ -228,7 +228,7 @@ export default function SearchScreen() {
 
   const MainFilterButton = () => {
     return (
-      <EivanButton
+      <BrokerButton
         testID="category-filter-button"
         title={category}
         variant="selection-dark"
@@ -270,7 +270,7 @@ export default function SearchScreen() {
     );
 
     return (
-      <EivanButton
+      <BrokerButton
         testID={`${title.toLowerCase().replace(/\s+/g, "-")}-filter-button`}
         title={buttonTitle}
         variant="selection-dark"
@@ -297,7 +297,7 @@ export default function SearchScreen() {
     const isSelected = readinessType === title;
     return (
       <View className="flex-1 px-1">
-        <EivanButton
+        <BrokerButton
           testID={`readiness-${title.toLowerCase()}-button`}
           title={title}
           variant="selection-secondary"
@@ -352,7 +352,7 @@ export default function SearchScreen() {
             )}
           </Pressable>
           <View className="relative">
-            <EivanButton
+            <BrokerButton
               testID="filter-options-button"
               title=""
               variant="action-primary"
@@ -407,7 +407,7 @@ export default function SearchScreen() {
 
           {/* Clear All Button - only shown when clearable filters exist */}
           {hasClearableFilters && (
-            <EivanButton
+            <BrokerButton
               testID="clear-all-filters-button"
               title="Clear all"
               variant="action-secondary"
@@ -444,7 +444,7 @@ export default function SearchScreen() {
           </Text>
           {newPropertiesCount > 0 && (
             <View className="flex-row items-center mt-1">
-              <EivanChip
+              <BrokerChip
                 title={`${newPropertiesCount} new`}
                 size="sm"
                 accessibilityLabel={`${newPropertiesCount} new properties`}
@@ -458,7 +458,7 @@ export default function SearchScreen() {
           )}
         </View>
         <View ref={sortButtonRef}>
-          <EivanButton
+          <BrokerButton
             testID="sort-button"
             title={sortBy}
             variant="action-primary"
@@ -486,7 +486,7 @@ export default function SearchScreen() {
 
       {/* Floating Map/List Toggle Button */}
       <View className="absolute bottom-10 left-0 right-0 z-10 items-center">
-        <EivanButton
+        <BrokerButton
           testID="view-mode-toggle-button"
           title={viewMode === "list" ? "Map" : "List"}
           variant="action-primary"

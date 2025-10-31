@@ -1,6 +1,6 @@
-# Eivan Properties App - Quick Setup
+# Broker App - Quick Setup
 
-Get the Eivan Properties mobile app running on Mac (iOS simulator and iPhone).
+Get the white-label real estate mobile app running on Mac (iOS simulator and iPhone).
 
 ## 📋 Prerequisites
 
@@ -39,8 +39,8 @@ npx expo --version
 ### 1. Clone & Setup
 
 ```bash
-git clone https://github.com/saaraaz/eivan-app.git
-cd eivan-app
+git clone https://github.com/saaraaz/broker-app.git
+cd broker-app
 npm install
 ```
 

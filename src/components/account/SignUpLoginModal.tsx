@@ -11,7 +11,7 @@ import {
 import { Bell, Heart, Clock } from "lucide-react-native";
 import { colors } from "@/src/theme/tokens";
 import ModalLayout from "@/src/components/ModalLayout";
-import EivanButton from "@/src/components/EivanButton";
+import BrokerButton from "@/src/components/BrokerButton";
 import { useUserStore } from "@/src/stores/userStore";
 
 interface SignUpLoginModalProps {
@@ -124,7 +124,7 @@ export default function SignUpLoginModal({
             </View>
 
             {/* Continue Button */}
-            <EivanButton
+            <BrokerButton
               testID="continue-email-button"
               title="Continue"
               variant="action-primary"
@@ -143,7 +143,7 @@ export default function SignUpLoginModal({
 
             {/* Social Login Buttons */}
             <View className="gap-3">
-              <EivanButton
+              <BrokerButton
                 testID="continue-google-button"
                 title="Continue with Google"
                 variant="action-secondary"
@@ -152,7 +152,7 @@ export default function SignUpLoginModal({
                 accessibilityLabel="Continue with Google"
               />
 
-              <EivanButton
+              <BrokerButton
                 testID="continue-apple-button"
                 title="Continue with Apple"
                 variant="action-secondary"
@@ -161,7 +161,7 @@ export default function SignUpLoginModal({
                 accessibilityLabel="Continue with Apple"
               />
 
-              <EivanButton
+              <BrokerButton
                 testID="continue-facebook-button"
                 title="Continue with Facebook"
                 variant="action-secondary"
@@ -173,7 +173,7 @@ export default function SignUpLoginModal({
 
             {/* Terms */}
             <Text className="text-muted font-body text-xs text-center mt-6 leading-relaxed">
-              By continuing, you have read and agree to Eivan Properties'{" "}
+              By continuing, you have read and agree to our{" "}
               <Text className="text-navy">Terms of Use</Text> and{" "}
               <Text className="text-navy">Privacy Policy</Text>
             </Text>

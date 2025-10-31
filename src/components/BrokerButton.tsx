@@ -26,7 +26,7 @@ export interface StyleOverrides {
   elevation?: number;
 }
 
-interface EivanButtonProps {
+interface BrokerButtonProps {
   title?: string;
   variant: ButtonVariant;
   size?: ButtonSize;
@@ -40,7 +40,7 @@ interface EivanButtonProps {
   testID?: string;
 }
 
-export default function EivanButton({
+export default function BrokerButton({
   title,
   variant,
   size = "md",
@@ -52,8 +52,8 @@ export default function EivanButton({
   disabled = false,
   styleOverrides,
   testID,
-}: EivanButtonProps) {
-  // Size configurations \
+}: BrokerButtonProps) {
+  // Size configurations
   const sizeConfig = {
     sm: { paddingX: 12, paddingY: 4, fontSize: "text-sm" },
     md: { paddingX: 16, paddingY: 8, fontSize: "text-base" },
@@ -173,3 +173,4 @@ export default function EivanButton({
     </Pressable>
   );
 }
+

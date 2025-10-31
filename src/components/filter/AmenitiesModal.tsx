@@ -11,7 +11,7 @@ import {
   Platform,
 } from "react-native";
 import { X, Search } from "lucide-react-native";
-import EivanButton from "@/src/components/EivanButton";
+import BrokerButton from "@/src/components/BrokerButton";
 import { colors } from "@/src/theme/tokens";
 
 import { useFilterStore } from "@/src/stores/filterStore";
@@ -203,7 +203,7 @@ export default function AmenitiesModal({
     const isSelected = tempAmenities.selectedAmenities.includes(amenity);
 
     return (
-      <EivanButton
+      <BrokerButton
         testID={`amenity-${amenity
           .toLowerCase()
           .replace(/\s+/g, "-")
@@ -297,7 +297,7 @@ export default function AmenitiesModal({
                 />
               </View>
               {showCancelButton && (
-                <EivanButton
+                <BrokerButton
                   testID="amenities-search-cancel-button"
                   title="Cancel"
                   variant="action-secondary"
@@ -365,7 +365,7 @@ export default function AmenitiesModal({
             <View className="flex-row justify-between items-center">
               {/* Clear button - shown if there are selections */}
               {hasAnySelection ? (
-                <EivanButton
+                <BrokerButton
                   testID="amenities-clear-button"
                   title="Clear"
                   variant="action-secondary"
@@ -379,7 +379,7 @@ export default function AmenitiesModal({
 
               {/* Show results button - always shown when input is NOT focused */}
               {!isSearchFocused && (
-                <EivanButton
+                <BrokerButton
                   testID="amenities-apply-button"
                   title={
                     dynamicPropertyCount === 0

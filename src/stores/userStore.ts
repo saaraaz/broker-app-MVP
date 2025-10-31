@@ -56,7 +56,7 @@ export const useUserStore = create<UserStore>()(
           ),
       }),
       {
-        name: "eivan-user-storage",
+        name: "broker-user-storage",
         storage: createJSONStorage(() => AsyncStorage),
       }
     ),

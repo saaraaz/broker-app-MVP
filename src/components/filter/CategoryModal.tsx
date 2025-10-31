@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { View, Text, TouchableOpacity, Switch } from "react-native";
 import { X } from "lucide-react-native";
 import ModalLayout from "@/src/components/ModalLayout";
-import EivanButton from "@/src/components/EivanButton";
+import BrokerButton from "@/src/components/BrokerButton";
 import { colors } from "@/src/theme/tokens";
 
 import { usePropertiesForCategoryModal } from "@/src/hooks/useFilters";
@@ -68,7 +68,7 @@ export default function CategoryModal({
     const isDisabled = category === "Rent"; // Disable Rent for now
 
     return (
-      <EivanButton
+      <BrokerButton
         testID={`category-${category.toLowerCase().replace(/\s+/g, "-")}`}
         title={category}
         variant="selection-secondary"

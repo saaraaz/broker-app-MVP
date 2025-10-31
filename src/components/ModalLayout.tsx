@@ -10,7 +10,7 @@ import {
   Text,
 } from "react-native";
 import { X } from "lucide-react-native";
-import EivanButton from "@/src/components/EivanButton";
+import BrokerButton from "@/src/components/BrokerButton";
 import { colors } from "@/src/theme/tokens";
 
 type ModalPositioning = "bottom-sheet" | "dropdown";
@@ -204,7 +204,7 @@ export default function ModalLayout({
                 <View className="px-6 py-6 bg-white rounded-b-2xl">
                   <View className="flex-row justify-between items-center">
                     {clearButton ? (
-                      <EivanButton
+                      <BrokerButton
                         testID={
                           testID
                             ? `${testID}-clear-button`
@@ -222,7 +222,7 @@ export default function ModalLayout({
                       <View />
                     )}
 
-                    <EivanButton
+                    <BrokerButton
                       testID={
                         testID ? `${testID}-apply-button` : "modal-apply-button"
                       }
@@ -325,7 +325,7 @@ export default function ModalLayout({
                 <View className="px-6 py-6 mb-4 bg-white">
                   <View className="flex-row justify-between items-center">
                     {clearButton ? (
-                      <EivanButton
+                      <BrokerButton
                         testID={
                           testID
                             ? `${testID}-clear-button`
@@ -343,7 +343,7 @@ export default function ModalLayout({
                       <View />
                     )}
 
-                    <EivanButton
+                    <BrokerButton
                       testID={
                         testID ? `${testID}-apply-button` : "modal-apply-button"
                       }

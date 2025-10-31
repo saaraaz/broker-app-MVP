@@ -1,15 +1,15 @@
 {
   "expo": {
-    "name": "eivan-app",
-    "slug": "eivan-app",
+    "name": "broker-app",
+    "slug": "broker-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/branding/eivan-logo-square.png",
-    "scheme": "eivanapp",
+    "icon": "./assets/images/icon.png",
+    "scheme": "brokerapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/branding/eivan-logo-square.png",
+      "image": "./assets/images/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#08172a"
     },
@@ -17,24 +17,24 @@
     "ios": {
       "supportsTablet": true,
       "splash": {
-        "image": "./assets/branding/eivan-logo-square.png",
+        "image": "./assets/images/splash-icon.png",
         "resizeMode": "contain",
         "backgroundColor": "#08172a"
       },
-      "bundleIdentifier": "com.anonymous.eivanapp"
+      "bundleIdentifier": "com.brokerapp.app"
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/branding/eivan-logo-square.png",
+        "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#08172a"
       },
       "splash": {
-        "image": "./assets/branding/eivan-logo-square.png",
+        "image": "./assets/images/splash-icon.png",
         "resizeMode": "contain",
         "backgroundColor": "#08172a"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.anonymous.eivanapp"
+      "package": "com.brokerapp.app"
     },
     "web": {
       "bundler": "metro",

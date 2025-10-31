@@ -27,7 +27,7 @@ import { router } from "expo-router";
 import { colors } from "@/src/theme/tokens";
 import { useUserStore } from "@/src/stores/userStore";
 import { SignUpLoginModal } from "@/src/components/account";
-import EivanButton from "@/src/components/EivanButton";
+import BrokerButton from "@/src/components/BrokerButton";
 
 export default function AccountScreen() {
   const { user, isAuthenticated, logout } = useUserStore();
@@ -253,7 +253,7 @@ export default function AccountScreen() {
         {/* Log Out / Sign Up Button */}
         <View className="mx-4 mt-4 mb-8">
           {isAuthenticated ? (
-            <EivanButton
+            <BrokerButton
               testID="logout-button"
               title="Log out"
               variant="action-primary"
@@ -267,7 +267,7 @@ export default function AccountScreen() {
               }}
             />
           ) : (
-            <EivanButton
+            <BrokerButton
               testID="signup-login-button"
               title="Sign up / Log In"
               variant="action-primary"

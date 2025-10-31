@@ -11,7 +11,7 @@ import { ChevronLeft, Search, MoreHorizontal } from "lucide-react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { colors } from "@/src/theme/tokens";
 import { useSavedStore } from "@/src/stores/savedStore";
-import EivanButton from "@/src/components/EivanButton";
+import BrokerButton from "@/src/components/BrokerButton";
 import { ListOptionsModal, RenameListModal } from "@/src/components/saved";
 import Toast from "@/src/components/Toast";
 
@@ -80,7 +80,7 @@ export default function EmptyListScreen() {
       {/* Header - Similar to SearchModalLayout */}
       <View className="px-4 py-4 bg-white">
         <View className="flex-row items-center justify-between">
-          <EivanButton
+          <BrokerButton
             testID="back-button"
             title="Back"
             variant="action-secondary"
@@ -133,7 +133,7 @@ export default function EmptyListScreen() {
             Save time and be organized.
           </Text>
 
-          <EivanButton
+          <BrokerButton
             testID="search-now-button"
             title="Search Now"
             variant="action-primary"

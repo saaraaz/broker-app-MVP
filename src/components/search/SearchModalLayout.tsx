@@ -1,8 +1,8 @@
 import React from "react";
 import { View, SafeAreaView, Pressable, TextInput } from "react-native";
 import { Search, X } from "lucide-react-native";
-import EivanButton from "@/src/components/EivanButton";
-import EivanChip from "@/src/components/EivanChip";
+import BrokerButton from "@/src/components/BrokerButton";
+import BrokerChip from "@/src/components/BrokerChip";
 import { colors } from "@/src/theme/tokens";
 
 interface SearchModalLayoutProps {
@@ -58,7 +58,7 @@ export default function SearchModalLayout({
     <SafeAreaView className="flex-1 bg-white">
       {/* Header */}
       <View className="px-2 py-0 flex-row items-center">
-        <EivanButton
+        <BrokerButton
           testID="search-modal-cancel-button"
           title="Cancel"
           variant="action-secondary"
@@ -107,7 +107,7 @@ export default function SearchModalLayout({
         <View className="px-6 pb-4">
           <View className="flex-row gap-3">
             {["Dubai", "Abu Dhabi", "Sharjah"].map((city) => (
-              <EivanButton
+              <BrokerButton
                 testID={`city-filter-${city
                   .toLowerCase()
                   .replace(/\s+/g, "-")}`}
@@ -132,7 +132,7 @@ export default function SearchModalLayout({
         <View className="px-6 pb-6">
           <View className="flex-row flex-wrap gap-3">
             {selectedSearchTerms.map((term, index) => (
-              <EivanChip
+              <BrokerChip
                 testID={`search-term-chip-${index}`}
                 key={`${term}-${index}`}
                 title={term}
@@ -154,7 +154,7 @@ export default function SearchModalLayout({
 
       {/* Bottom Button */}
       <View className="px-6 py-6">
-        <EivanButton
+        <BrokerButton
           testID="search-modal-show-properties-button"
           title={
             propertyCount === 0

@@ -14,7 +14,7 @@ import { ChevronLeft } from "lucide-react-native";
 import { router } from "expo-router";
 import { colors } from "@/src/theme/tokens";
 import { useUserStore } from "@/src/stores/userStore";
-import EivanButton from "@/src/components/EivanButton";
+import BrokerButton from "@/src/components/BrokerButton";
 
 export default function PersonalInfoScreen() {
   const { user, updateProfile } = useUserStore();
@@ -111,7 +111,7 @@ export default function PersonalInfoScreen() {
       >
         {/* Header */}
         <View className="px-4 py-4 bg-white flex-row items-center justify-between">
-          <EivanButton
+          <BrokerButton
             testID="back-to-account-button"
             title="My Account"
             variant="action-secondary"
@@ -165,7 +165,7 @@ export default function PersonalInfoScreen() {
 
           {/* Delete Account Button */}
           <View className="mx-4 mt-8">
-            <EivanButton
+            <BrokerButton
               testID="delete-account-button"
               title="DELETE MY ACCOUNT"
               variant="action-secondary"

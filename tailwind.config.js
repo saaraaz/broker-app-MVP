@@ -26,7 +26,7 @@ module.exports = {
         "tag-beige": "#E5D1B8", // General tags background
         black: "#000000", // Pure black, shadows
       },
-      // Using system fonts to match Eivan Properties website
+      // System fonts for optimal cross-platform performance
       fontFamily: {
         // React Native defaults to system fonts (San Francisco on iOS, Roboto on Android)
         heading: ["System"],

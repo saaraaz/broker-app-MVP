@@ -15,7 +15,7 @@ export interface StyleOverrides {
   textColor?: string;
 }
 
-interface EivanChipProps {
+interface BrokerChipProps {
   title: string;
   size?: ChipSize;
   onPress?: () => void;
@@ -26,7 +26,7 @@ interface EivanChipProps {
   testID?: string;
 }
 
-export default function EivanChip({
+export default function BrokerChip({
   title,
   size = "md",
   onPress,
@@ -35,7 +35,7 @@ export default function EivanChip({
   disabled = false,
   styleOverrides,
   testID,
-}: EivanChipProps) {
+}: BrokerChipProps) {
   // Size configurations for chips
   const sizeConfig = {
     sm: { paddingX: 12, paddingY: 6, fontSize: "text-sm" },
@@ -96,3 +96,4 @@ export default function EivanChip({
     </Pressable>
   );
 }
+

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { View, Text, TouchableOpacity } from "react-native";
 import { X } from "lucide-react-native";
 import ModalLayout from "@/src/components/ModalLayout";
-import EivanButton from "@/src/components/EivanButton";
+import BrokerButton from "@/src/components/BrokerButton";
 import { colors } from "@/src/theme/tokens";
 
 import { useFilterStore } from "@/src/stores/filterStore";
@@ -126,7 +126,7 @@ export default function BedsAndBathsModal({
     const isSelected = tempBedsAndBaths.bedrooms.includes(bedroom);
 
     return (
-      <EivanButton
+      <BrokerButton
         testID={`bedroom-${bedroom.toLowerCase()}`}
         title={bedroom}
         variant="selection-secondary"
@@ -150,7 +150,7 @@ export default function BedsAndBathsModal({
     const isSelected = tempBedsAndBaths.bathrooms.includes(bathroom);
 
     return (
-      <EivanButton
+      <BrokerButton
         testID={`bathroom-${bathroom.toLowerCase().replace("+", "plus")}`}
         title={bathroom}
         variant="selection-secondary"

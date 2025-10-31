@@ -21,7 +21,7 @@ import {
   MovePropertyMenu,
   SaveToListModal,
 } from "@/src/components/saved";
-import EivanButton from "@/src/components/EivanButton";
+import BrokerButton from "@/src/components/BrokerButton";
 import Toast from "@/src/components/Toast";
 
 export default function ListDetailScreen() {
@@ -197,7 +197,7 @@ export default function ListDetailScreen() {
       {/* Header - Similar to empty-list.tsx */}
       <View className="px-4 py-4 bg-white">
         <View className="flex-row items-center justify-between">
-          <EivanButton
+          <BrokerButton
             testID="back-button"
             title="Back"
             variant="action-secondary"
@@ -231,7 +231,7 @@ export default function ListDetailScreen() {
         {/* Sort Button */}
         <View className="flex-row justify-end px-4 pt-4 pb-4">
           <View ref={sortButtonRef}>
-            <EivanButton
+            <BrokerButton
               testID="list-sort-button"
               title={currentSort}
               variant="action-primary"
