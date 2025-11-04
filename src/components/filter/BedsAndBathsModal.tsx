@@ -180,13 +180,13 @@ export default function BedsAndBathsModal({
       maxHeight={0.8}
       header={
         <View className="flex-row justify-between items-center">
-          <Text className="text-xl font-semibold text-navy">Beds & Baths</Text>
+          <Text className="text-xl font-semibold" style={{ color: colors.palette.neutral[950] }}>Beds & Baths</Text>
           <TouchableOpacity
             onPress={onClose}
             className="p-2 -mr-2"
             accessibilityLabel="Close beds and baths filter"
           >
-            <X size={24} color={colors.gray} />
+            <X size={24} color={colors.palette.neutral[500]} />
           </TouchableOpacity>
         </View>
       }
@@ -219,7 +219,7 @@ export default function BedsAndBathsModal({
             {/* Bed Icon placeholder - you can replace with actual icon */}
             <Text className="text-lg">🛏️</Text>
           </View>
-          <Text className="text-lg font-semibold text-navy">Bedrooms</Text>
+          <Text className="text-lg font-semibold" style={{ color: colors.palette.neutral[950] }}>Bedrooms</Text>
         </View>
 
         <View className="flex-row flex-wrap gap-2">
@@ -236,7 +236,7 @@ export default function BedsAndBathsModal({
             {/* Bath Icon placeholder - you can replace with actual icon */}
             <Text className="text-lg">🚿</Text>
           </View>
-          <Text className="text-lg font-semibold text-navy">Bathrooms</Text>
+          <Text className="text-lg font-semibold" style={{ color: colors.palette.neutral[950] }}>Bathrooms</Text>
         </View>
 
         <View className="flex-row flex-wrap gap-2">

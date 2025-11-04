@@ -87,7 +87,7 @@ export default function PropertyMapView({ properties }: MapViewProps) {
               }}
               title={property.title}
               description={`${property.priceAED.toLocaleString()} AED`}
-              pinColor={colors.red}
+              pinColor={colors.semantic.text.error}
             />
           );
         })}
@@ -95,8 +95,8 @@ export default function PropertyMapView({ properties }: MapViewProps) {
         {/* Show message when no properties */}
         {properties.length === 0 && (
           <View className="absolute top-0 left-0 right-0 items-center">
-            <View className="bg-white px-4 py-2 rounded-lg shadow-md">
-              <Text className="text-gray-600 font-body">
+            <View className="px-4 py-2 rounded-lg shadow-md" style={{ backgroundColor: colors.semantic.background.inverse }}>
+              <Text className="font-body" style={{ color: colors.palette.neutral[600] }}>
                 No properties found here.
               </Text>
             </View>

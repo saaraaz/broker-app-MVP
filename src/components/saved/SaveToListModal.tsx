@@ -97,12 +97,13 @@ export default function SaveToListModal({
       <Pressable
         testID={`save-to-list-item-${item.id}`}
         onPress={() => handleListSelect(item.id)}
-        className="flex-row items-center px-4 py-4 border-b border-gray-100"
+        className="flex-row items-center px-4 py-4"
+        style={{ borderBottomWidth: 1, borderBottomColor: colors.palette.neutral[100] }}
         accessibilityRole="button"
         accessibilityLabel={`Select ${item.name} list`}
       >
         {/* Thumbnail */}
-        <View className="w-16 h-16 mr-4 rounded-lg overflow-hidden bg-gray-100">
+        <View className="w-16 h-16 mr-4 rounded-lg overflow-hidden" style={{ backgroundColor: colors.palette.neutral[100] }}>
           {hasProperties && thumbnails.length > 0 ? (
             <Image
               source={{ uri: thumbnails[0].images[0] }}
@@ -110,18 +111,18 @@ export default function SaveToListModal({
               resizeMode="cover"
             />
           ) : (
-            <View className="w-full h-full items-center justify-center bg-gray-200">
-              <Heart size={24} color={colors.muted} />
+            <View className="w-full h-full items-center justify-center" style={{ backgroundColor: colors.palette.neutral[200] }}>
+              <Heart size={24} color={colors.semantic.text.secondary} />
             </View>
           )}
         </View>
 
         {/* List Info */}
         <View className="flex-1">
-          <Text className="text-gray-800 font-body text-base font-semibold">
+          <Text className="font-body text-base font-semibold" style={{ color: colors.palette.neutral[800] }}>
             {item.name}
           </Text>
-          <Text className="text-gray-500 font-body text-sm mt-1">
+          <Text className="font-body text-sm mt-1" style={{ color: colors.palette.neutral[500] }}>
             {item.properties.length === 0
               ? "No properties"
               : `${item.properties.length} propert${
@@ -132,7 +133,7 @@ export default function SaveToListModal({
 
         {/* Selection indicator */}
         {isSelected && (
-          <View className="w-8 h-8 bg-blue rounded-full items-center justify-center">
+          <View className="w-8 h-8 rounded-full items-center justify-center" style={{ backgroundColor: colors.palette.info }}>
             <Check size={16} color="white" />
           </View>
         )}
@@ -159,14 +160,19 @@ export default function SaveToListModal({
         {/* Create new list option */}
         <Pressable
           onPress={openCreateListModal}
-          className="flex-row items-center px-4 py-4 -mx-6 mb-4 border-b border-gray-200 bg-gray-50"
+          className="flex-row items-center px-4 py-4 -mx-6 mb-4"
+          style={{
+            borderBottomWidth: 1,
+            borderBottomColor: colors.palette.neutral[200],
+            backgroundColor: colors.palette.neutral[50]
+          }}
           accessibilityRole="button"
           accessibilityLabel="Create a new list"
         >
-          <View className="w-16 h-16 mr-4 bg-gray-200 rounded-lg items-center justify-center">
-            <Plus size={24} color={colors.muted} />
+          <View className="w-16 h-16 mr-4 rounded-lg items-center justify-center" style={{ backgroundColor: colors.palette.neutral[200] }}>
+            <Plus size={24} color={colors.semantic.text.secondary} />
           </View>
-          <Text className="flex-1 text-gray-700 font-body text-base font-medium">
+          <Text className="flex-1 font-body text-base font-medium" style={{ color: colors.palette.neutral[700] }}>
             Create a new list
           </Text>
         </Pressable>

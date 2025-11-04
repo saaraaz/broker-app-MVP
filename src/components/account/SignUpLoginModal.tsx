@@ -82,20 +82,20 @@ export default function SignUpLoginModal({
           {/* Benefits Section */}
           <View className="px-6 py-6">
             <View className="flex-row items-center mb-4">
-              <Bell size={20} color={colors.navy} />
-              <Text className="text-navy font-body text-base ml-3">
+              <Bell size={20} color={colors.palette.neutral[950]} />
+              <Text className="font-body text-base ml-3" style={{ color: colors.palette.neutral[950] }}>
                 Never miss a new property
               </Text>
             </View>
             <View className="flex-row items-center mb-4">
-              <Heart size={20} color={colors.navy} />
-              <Text className="text-navy font-body text-base ml-3">
+              <Heart size={20} color={colors.palette.neutral[950]} />
+              <Text className="font-body text-base ml-3" style={{ color: colors.palette.neutral[950] }}>
                 Manage your saved properties
               </Text>
             </View>
             <View className="flex-row items-center mb-6">
-              <Clock size={20} color={colors.navy} />
-              <Text className="text-navy font-body text-base ml-3">
+              <Clock size={20} color={colors.palette.neutral[950]} />
+              <Text className="font-body text-base ml-3" style={{ color: colors.palette.neutral[950] }}>
                 Follow up on your properties
               </Text>
             </View>
@@ -109,15 +109,16 @@ export default function SignUpLoginModal({
                 onFocus={() => setIsFocused(true)}
                 onBlur={() => setIsFocused(false)}
                 placeholder="Email"
-                placeholderTextColor={colors.muted}
+                placeholderTextColor={colors.semantic.text.secondary}
                 keyboardType="email-address"
                 autoCapitalize="none"
                 autoCorrect={false}
-                className="bg-white rounded-lg px-4 py-4 font-body text-base"
+                className="rounded-lg px-4 py-4 font-body text-base"
+                style={{ backgroundColor: colors.semantic.background.inverse }}
                 style={{
                   borderWidth: 1,
-                  borderColor: isFocused ? colors.blue : colors["gray-300"],
-                  color: colors.navy,
+                  borderColor: isFocused ? colors.semantic.border.focused : colors.palette.neutral[300],
+                  color: colors.palette.neutral[950],
                 }}
                 accessibilityLabel="Email input"
               />
@@ -136,9 +137,9 @@ export default function SignUpLoginModal({
 
             {/* Divider */}
             <View className="flex-row items-center my-6">
-              <View className="flex-1 h-px bg-gray-300" />
-              <Text className="text-muted font-body text-sm mx-4">or</Text>
-              <View className="flex-1 h-px bg-gray-300" />
+              <View className="flex-1 h-px" style={{ backgroundColor: colors.palette.neutral[300] }} />
+              <Text className="font-body text-sm mx-4" style={{ color: colors.semantic.text.secondary }}>or</Text>
+              <View className="flex-1 h-px" style={{ backgroundColor: colors.palette.neutral[300] }} />
             </View>
 
             {/* Social Login Buttons */}
@@ -172,10 +173,10 @@ export default function SignUpLoginModal({
             </View>
 
             {/* Terms */}
-            <Text className="text-muted font-body text-xs text-center mt-6 leading-relaxed">
+            <Text className="font-body text-xs text-center mt-6 leading-relaxed" style={{ color: colors.semantic.text.secondary }}>
               By continuing, you have read and agree to our{" "}
-              <Text className="text-navy">Terms of Use</Text> and{" "}
-              <Text className="text-navy">Privacy Policy</Text>
+              <Text style={{ color: colors.palette.neutral[950] }}>Terms of Use</Text> and{" "}
+              <Text style={{ color: colors.palette.neutral[950] }}>Privacy Policy</Text>
             </Text>
           </View>
         </ScrollView>

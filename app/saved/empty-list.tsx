@@ -74,11 +74,11 @@ export default function EmptyListScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <SafeAreaView className="flex-1" style={{ backgroundColor: colors.semantic.background.inverse }}>
       <StatusBar style="dark" backgroundColor={colors.white} />
 
       {/* Header - Similar to SearchModalLayout */}
-      <View className="px-4 py-4 bg-white">
+      <View className="px-4 py-4" style={{ backgroundColor: colors.semantic.background.inverse }}>
         <View className="flex-row items-center justify-between">
           <BrokerButton
             testID="back-button"
@@ -93,7 +93,7 @@ export default function EmptyListScreen() {
               paddingY: 0,
             }}
           />
-          <Text className="text-gray-800 font-display text-xl font-semibold">
+          <Text className="font-display text-xl font-semibold" style={{ color: colors.palette.neutral[800] }}>
             {currentListName}
           </Text>
           <View ref={menuButtonRef}>
@@ -110,26 +110,26 @@ export default function EmptyListScreen() {
       </View>
 
       {/* Content Area - Similar to SearchModalLayout content structure */}
-      <View className="flex-1 bg-cream">
+      <View className="flex-1" style={{ backgroundColor: colors.palette.neutral[50] }}>
         <View className="flex-1 items-center justify-center px-8">
           <View className="items-center mb-8">
             <View className="relative items-center justify-center mb-6">
               {/* Main icon with heart overlay */}
-              <View className="bg-white rounded-full p-6 shadow-md border border-gold relative">
+              <View className="rounded-full p-6 shadow-md relative" style={{ backgroundColor: colors.semantic.background.inverse, borderWidth: 1, borderColor: colors.semantic.interactive.default }}>
                 <Search size={80} color={colors.gold} />
                 {/* Heart overlay */}
                 <View className="absolute inset-0 items-center justify-center">
-                  <Text className="text-gold text-2xl">♥</Text>
+                  <Text className="text-2xl" style={{ color: colors.semantic.interactive.default }}>♥</Text>
                 </View>
               </View>
             </View>
           </View>
 
-          <Text className="text-gray-800 font-display text-xl font-semibold text-center mb-3">
+          <Text className="font-display text-xl font-semibold text-center mb-3" style={{ color: colors.palette.neutral[800] }}>
             Save your favorite homes
           </Text>
 
-          <Text className="text-gray-600 font-body text-lg text-center mb-8 leading-relaxed">
+          <Text className="font-body text-lg text-center mb-8 leading-relaxed" style={{ color: colors.palette.neutral[600] }}>
             Save time and be organized.
           </Text>
 

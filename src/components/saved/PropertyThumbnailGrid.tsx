@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Image } from "react-native";
 import { Property } from "@/src/types";
+import { colors } from "@/src/theme/tokens";
 
 interface PropertyThumbnailGridProps {
   thumbnails: Property[];
@@ -11,7 +12,7 @@ export default function PropertyThumbnailGrid({
   thumbnails,
 }: PropertyThumbnailGridProps) {
   return (
-    <View className="flex-1 p-1 bg-gray-100">
+    <View className="flex-1 p-1" style={{ backgroundColor: colors.palette.neutral[100] }}>
       {/* Top Row */}
       <View className="flex-1 flex-row mb-1">
         <View className="flex-1 mr-1">
@@ -22,7 +23,7 @@ export default function PropertyThumbnailGrid({
               resizeMode="cover"
             />
           ) : (
-            <View className="flex-1 bg-gray-200 rounded-sm" />
+            <View className="flex-1 rounded-sm" style={{ backgroundColor: colors.palette.neutral[200] }} />
           )}
         </View>
         <View className="flex-1">
@@ -33,7 +34,7 @@ export default function PropertyThumbnailGrid({
               resizeMode="cover"
             />
           ) : (
-            <View className="flex-1 bg-gray-200 rounded-sm" />
+            <View className="flex-1 rounded-sm" style={{ backgroundColor: colors.palette.neutral[200] }} />
           )}
         </View>
       </View>
@@ -47,7 +48,7 @@ export default function PropertyThumbnailGrid({
               resizeMode="cover"
             />
           ) : (
-            <View className="flex-1 bg-gray-200 rounded-sm" />
+            <View className="flex-1 rounded-sm" style={{ backgroundColor: colors.palette.neutral[200] }} />
           )}
         </View>
         <View className="flex-1">
@@ -58,7 +59,7 @@ export default function PropertyThumbnailGrid({
               resizeMode="cover"
             />
           ) : (
-            <View className="flex-1 bg-gray-200 rounded-sm" />
+            <View className="flex-1 rounded-sm" style={{ backgroundColor: colors.palette.neutral[200] }} />
           )}
         </View>
       </View>

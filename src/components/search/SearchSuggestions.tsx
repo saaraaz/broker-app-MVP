@@ -20,24 +20,25 @@ export default function SearchSuggestions({
   onSelectSuggestion,
 }: SearchSuggestionsProps) {
   return (
-    <View className="flex-1 bg-cream">
+    <View className="flex-1" style={{ backgroundColor: colors.palette.neutral[50] }}>
       <View className="px-4 py-4">
         {suggestions.map((suggestion) => (
           <Pressable
             testID={`search-suggestion-${suggestion.id}`}
             key={suggestion.id}
-            className="flex-row items-center py-3 border-b border-gray-100"
+            className="flex-row items-center py-3"
+            style={{ borderBottomWidth: 1, borderBottomColor: colors.palette.neutral[100] }}
             onPress={() => onSelectSuggestion(suggestion)}
             accessibilityRole="button"
             accessibilityLabel={`Search for ${suggestion.name}`}
           >
-            <MapPin size={20} color={colors.muted} />
+            <MapPin size={20} color={colors.semantic.text.secondary} />
             <View className="ml-3">
-              <Text className="text-gray-800 font-body text-base">
+              <Text className="font-body text-base" style={{ color: colors.palette.neutral[800] }}>
                 {suggestion.name}
               </Text>
               {suggestion.city && (
-                <Text className="text-gray-500 font-body text-sm">
+                <Text className="font-body text-sm" style={{ color: colors.palette.neutral[500] }}>
                   {suggestion.city}
                 </Text>
               )}

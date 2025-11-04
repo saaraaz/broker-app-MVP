@@ -55,7 +55,7 @@ export default function SearchModalLayout({
   children,
 }: SearchModalLayoutProps) {
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <SafeAreaView className="flex-1" style={{ backgroundColor: colors.semantic.background.inverse }}>
       {/* Header */}
       <View className="px-2 py-0 flex-row items-center">
         <BrokerButton
@@ -71,17 +71,21 @@ export default function SearchModalLayout({
       {/* Search Input */}
       <View className="px-6 pb-4">
         <View
-          className={`flex-row items-center rounded-lg px-4 py-3 border bg-white ${
-            isSearchFocused ? "border-blue" : "border-gray-300"
-          }`}
+          className="flex-row items-center rounded-lg px-4 py-3"
+          style={{
+            backgroundColor: colors.semantic.background.inverse,
+            borderWidth: 1,
+            borderColor: isSearchFocused ? colors.semantic.border.focused : colors.palette.neutral[300]
+          }}
         >
-          <Search size={20} color={colors.muted} />
+          <Search size={20} color={colors.semantic.text.secondary} />
           <TextInput
             testID="search-modal-input"
             ref={searchInputRef}
-            className="flex-1 ml-3 text-gray-800 font-body text-base"
+            className="flex-1 ml-3 font-body text-base"
+            style={{ color: colors.palette.neutral[800] }}
             placeholder="City, area or building"
-            placeholderTextColor={colors.muted}
+            placeholderTextColor={colors.semantic.text.secondary}
             value={searchQuery}
             onChangeText={onSearchQueryChange}
             onFocus={onSearchFocus}
@@ -92,7 +96,8 @@ export default function SearchModalLayout({
             <Pressable
               testID="search-modal-clear-button"
               onPress={() => onSearchQueryChange("")}
-              className="w-6 h-6 bg-gray rounded-full items-center justify-center"
+              className="w-6 h-6 rounded-full items-center justify-center"
+              style={{ backgroundColor: colors.palette.neutral[500] }}
               accessibilityRole="button"
               accessibilityLabel="Clear search"
             >
@@ -141,7 +146,7 @@ export default function SearchModalLayout({
                   onRemoveSearchTerm(index);
                   onCloseInfoMessage(); // Close info modal when removing search term
                 }}
-                icon={<X size={14} color={colors.gold} />}
+                icon={<X size={14} color={colors.semantic.interactive.default} />}
                 accessibilityLabel={`Remove ${term} filter`}
               />
             ))}

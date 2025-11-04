@@ -52,16 +52,17 @@ export default function SavedSortModal({
                 accessibilityLabel={`Sort by ${option}`}
               >
                 <Text
-                  className={`text-lg font-body ${
-                    isSelected ? "text-gold" : "text-navy"
-                  }`}
+                  className="text-lg font-body"
+                  style={{
+                    color: isSelected ? colors.semantic.interactive.default : colors.palette.neutral[950]
+                  }}
                 >
                   {option}
                 </Text>
-                {isSelected && <Check size={20} color={colors.gold} />}
+                {isSelected && <Check size={20} color={colors.semantic.interactive.default} />}
               </Pressable>
               {index < SAVED_SORT_OPTIONS.length - 1 && (
-                <View className="h-px bg-gray-200" />
+                <View className="h-px" style={{ backgroundColor: colors.palette.neutral[200] }} />
               )}
             </View>
           );

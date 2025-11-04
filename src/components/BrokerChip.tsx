@@ -47,9 +47,9 @@ export default function BrokerChip({
 
   // Default chip styling
   const chipDefaults = {
-    backgroundColor: colors["gold-alpha"],
+    backgroundColor: colors.semantic.surface.selected,
     borderColor: "transparent",
-    textColor: colors.gold,
+    textColor: colors.semantic.interactive.default,
     borderRadius: 8,
   };
 

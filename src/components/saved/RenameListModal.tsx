@@ -88,12 +88,13 @@ export default function RenameListModal({
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             placeholder="List name"
-            placeholderTextColor={colors.muted}
-            className="bg-white rounded-lg px-4 py-4 font-body text-base"
+            placeholderTextColor={colors.semantic.text.secondary}
+            className="rounded-lg px-4 py-4 font-body text-base"
+            style={{ backgroundColor: colors.semantic.background.inverse }}
             style={{
               borderWidth: 1,
-              borderColor: isFocused ? colors.blue : colors["gray-300"],
-              color: colors.navy,
+              borderColor: isFocused ? colors.semantic.border.focused : colors.palette.neutral[300],
+              color: colors.palette.neutral[950],
             }}
             maxLength={maxCharacters}
             accessibilityLabel="List name input"
@@ -102,7 +103,7 @@ export default function RenameListModal({
           />
 
           {/* Character count */}
-          <Text className="text-muted font-body text-sm mt-2 text-right">
+          <Text className="font-body text-sm mt-2 text-right" style={{ color: colors.semantic.text.secondary }}>
             {characterCount}/{maxCharacters} characters
           </Text>
         </View>

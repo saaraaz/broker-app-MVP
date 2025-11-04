@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "broker-app",
-    "slug": "broker-app",
+    "name": "broker-app-MVP",
+    "slug": "broker-app-MVP",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",

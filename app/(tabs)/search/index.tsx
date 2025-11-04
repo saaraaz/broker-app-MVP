@@ -234,7 +234,7 @@ export default function SearchScreen() {
         variant="selection-dark"
         size="md"
         selected={true}
-        rightIcon={<ChevronDown size={16} color={colors.gold} />}
+        rightIcon={<ChevronDown size={16} color={colors.semantic.interactive.default} />}
         onPress={() => setCategoryModalVisible(true)}
         accessibilityLabel={`Select category filter`}
       />
@@ -279,7 +279,7 @@ export default function SearchScreen() {
         rightIcon={
           <ChevronDown
             size={16}
-            color={isSelected ? colors.gold : colors.muted}
+            color={isSelected ? colors.semantic.interactive.default : colors.semantic.text.secondary}
           />
         }
         onPress={() => {
@@ -313,22 +313,27 @@ export default function SearchScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-navy">
-      <StatusBar style="light" backgroundColor={colors.navy} />
+    <SafeAreaView className="flex-1" style={{ backgroundColor: colors.palette.neutral[950] }}>
+      <StatusBar style="light" backgroundColor={colors.palette.neutral[950]} />
       {/* Search Bar */}
       <View className="px-4 pt-4 pb-3">
         <View className="flex-row items-center">
           <Pressable
             testID="search-bar-button"
-            className="flex-1 h-12 rounded-lg bg-white border border-gray-300 px-4 flex-row items-center mr-3"
+            className="flex-1 h-12 rounded-lg px-4 flex-row items-center mr-3"
+            style={{
+              backgroundColor: colors.semantic.background.inverse,
+              borderWidth: 1,
+              borderColor: colors.palette.neutral[300]
+            }}
             onPress={() => setSearchModalVisible(true)}
             accessibilityRole="button"
             accessibilityLabel="Open search"
           >
-            <Search size={20} color={colors.muted} />
+            <Search size={20} color={colors.semantic.text.secondary} />
             {selectedSearchTerms.length > 0 || selectedCity ? (
               <View className="flex-1 flex-row items-center justify-between ml-3">
-                <Text className="text-gray-800 font-body">
+                <Text className="font-body" style={{ color: colors.palette.neutral[800] }}>
                   {getSearchBarDisplayText(selectedCity, selectedSearchTerms)}
                 </Text>
                 <Pressable
@@ -338,7 +343,8 @@ export default function SearchScreen() {
                     setSelectedCity(null);
                     setSelectedTermTypes([]);
                   }}
-                  className="w-6 h-6 bg-gray-400 rounded-full items-center justify-center"
+                  className="w-6 h-6 rounded-full items-center justify-center"
+                  style={{ backgroundColor: colors.palette.neutral[400] }}
                   accessibilityRole="button"
                   accessibilityLabel="Clear search"
                 >
@@ -346,7 +352,7 @@ export default function SearchScreen() {
                 </Pressable>
               </View>
             ) : (
-              <Text className="text-muted font-body ml-3">
+              <Text className="font-body ml-3" style={{ color: colors.semantic.text.secondary }}>
                 City, area or building
               </Text>
             )}
@@ -361,15 +367,15 @@ export default function SearchScreen() {
                 // TODO: Add filter functionality
               }}
               accessibilityLabel="Filter options"
-              rightIcon={<Filter size={20} color={colors.cream} />}
+              rightIcon={<Filter size={20} color={colors.palette.neutral[50]} />}
               styleOverrides={{
                 paddingX: 12,
                 paddingY: 10,
               }}
             />
             {filterBadgeCount > 0 && (
-              <View className="absolute -top-1 -right-1 bg-blue rounded-full w-5 h-5 items-center justify-center border border-white shadow-sm">
-                <Text className="text-white  text-xs font-bold leading-none">
+              <View className="absolute -top-1 -right-1 rounded-full w-5 h-5 items-center justify-center shadow-sm" style={{ backgroundColor: colors.palette.info, borderWidth: 1, borderColor: colors.semantic.background.inverse }}>
+                <Text className="text-xs font-bold leading-none" style={{ color: colors.semantic.text.primary }}>
                   {filterBadgeCount}
                 </Text>
               </View>
@@ -423,7 +429,7 @@ export default function SearchScreen() {
 
         {/* Readiness type buttons - only visible when Buy is selected */}
         {category === "Buy" && (
-          <View className="mx-4 mt-2 bg-slate rounded-lg px-2 py-2">
+          <View className="mx-4 mt-2 rounded-lg px-2 py-2" style={{ backgroundColor: colors.semantic.surface.default }}>
             <View className="flex-row">
               <ReadinessTypeButton title="Any" />
               <ReadinessTypeButton title="Off-plan" />
@@ -434,12 +440,12 @@ export default function SearchScreen() {
       </View>
 
       {/* Separator Line */}
-      <View className="h-px mb-4" style={{ backgroundColor: colors.gold }} />
+      <View className="h-px mb-4" style={{ backgroundColor: colors.semantic.interactive.default }} />
 
       {/* Property Count and Featured Button */}
       <View className="px-4 pb-4 flex-row justify-between items-center">
         <View>
-          <Text className="text-cream text-lg font-body">
+          <Text className="text-lg font-body" style={{ color: colors.palette.neutral[50] }}>
             {propertyCount.toLocaleString()} Properties
           </Text>
           {newPropertiesCount > 0 && (
@@ -449,7 +455,7 @@ export default function SearchScreen() {
                 size="sm"
                 accessibilityLabel={`${newPropertiesCount} new properties`}
                 styleOverrides={{
-                  borderColor: colors.gold,
+                  borderColor: colors.semantic.interactive.default,
                   borderWidth: 1,
                   paddingY: 2,
                 }}
@@ -497,13 +503,13 @@ export default function SearchScreen() {
           }
           rightIcon={
             viewMode === "list" ? (
-              <Map size={20} color={colors.cream} />
+              <Map size={20} color={colors.palette.neutral[50]} />
             ) : (
-              <List size={20} color={colors.cream} />
+              <List size={20} color={colors.palette.neutral[50]} />
             )
           }
           styleOverrides={{
-            shadowColor: colors.black,
+            shadowColor: "#000000",
             shadowOffset: { width: 0, height: 2 },
             shadowOpacity: 0.25,
             shadowRadius: 4,
@@ -622,7 +628,7 @@ export default function SearchScreen() {
               onCloseInfoMessage={() => setShowInfoMessage(false)}
             />
           ) : (
-            <View className="flex-1 bg-cream">
+            <View className="flex-1" style={{ backgroundColor: colors.palette.neutral[50] }}>
               <PropertiesNearMe />
               <RecentSearches
                 onSelectCity={(city) => {

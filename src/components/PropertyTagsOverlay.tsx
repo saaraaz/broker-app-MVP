@@ -16,22 +16,22 @@ export default function PropertyTagsOverlay({
   const getTagStyles = (tag: PropertyTag) => {
     if (tag === "VERIFIED") {
       return {
-        backgroundColor: colors.green,
-        color: colors.white,
+        backgroundColor: colors.palette.success,
+        color: colors.semantic.text.primary,
       };
     }
 
     if (tag === "HOT OFFER") {
       return {
-        backgroundColor: colors.gold,
-        color: colors["gray-800"],
+        backgroundColor: colors.semantic.interactive.default,
+        color: colors.palette.neutral[800],
       };
     }
 
     if (tag === "NEW PROJECT" || tag.startsWith("COMPLETION:")) {
       return {
-        backgroundColor: colors["gray-400"],
-        color: colors.white,
+        backgroundColor: colors.palette.neutral[400],
+        color: colors.semantic.text.primary,
       };
     }
 
@@ -63,7 +63,7 @@ export default function PropertyTagsOverlay({
             {isVerified && (
               <Check
                 size={14}
-                color={colors.white}
+                color={colors.semantic.text.primary}
                 style={{ marginRight: 4 }}
               />
             )}

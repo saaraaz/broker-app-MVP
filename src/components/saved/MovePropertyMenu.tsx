@@ -37,12 +37,12 @@ export default function MovePropertyMenu({
         <Pressable
           testID="move-to-list-option"
           onPress={handleMove}
-          className="flex-row items-center px-4 py-3 active:bg-gray-50"
+          className="flex-row items-center px-4 py-3"
           accessibilityRole="button"
           accessibilityLabel="Move to another list"
         >
-          <FolderInput size={20} color={colors.navy} />
-          <Text className="flex-1 text-navy font-body text-base ml-3">
+          <FolderInput size={20} color={colors.palette.neutral[950]} />
+          <Text className="flex-1 font-body text-base ml-3" style={{ color: colors.palette.neutral[950] }}>
             Move to another list
           </Text>
         </Pressable>

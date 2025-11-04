@@ -75,32 +75,56 @@ export default function AccountScreen() {
     <Pressable
       testID={`settings-${label.toLowerCase().replace(/\s+/g, "-")}`}
       onPress={onPress}
-      className="flex-row items-center justify-between py-4 px-4 active:bg-gray-50"
+      className="flex-row items-center justify-between py-4 px-4"
       accessibilityRole="button"
       accessibilityLabel={label}
     >
       <View className="flex-row items-center flex-1">
         <View className="w-10 items-center">{icon}</View>
-        <Text className="text-navy font-body text-base ml-2">{label}</Text>
+        <Text
+          className="font-body text-base ml-2"
+          style={{ color: colors.palette.neutral[950] }}
+        >
+          {label}
+        </Text>
       </View>
       <View className="flex-row items-center">
         {value && (
-          <Text className="text-muted font-body text-sm mr-2">{value}</Text>
+          <Text
+            className="font-body text-sm mr-2"
+            style={{ color: colors.semantic.text.secondary }}
+          >
+            {value}
+          </Text>
         )}
-        <ChevronRight size={20} color={colors.muted} />
+        <ChevronRight size={20} color={colors.semantic.text.secondary} />
       </View>
     </Pressable>
   );
 
-  const renderSeparator = () => <View className="h-px bg-gray-200 mx-4" />;
+  const renderSeparator = () => (
+    <View
+      className="h-px mx-4"
+      style={{ backgroundColor: colors.palette.neutral[200] }}
+    />
+  );
 
   return (
-    <SafeAreaView className="flex-1 bg-cream">
-      <StatusBar style="dark" backgroundColor={colors.cream} />
+    <SafeAreaView
+      className="flex-1"
+      style={{ backgroundColor: colors.palette.neutral[50] }}
+    >
+      <StatusBar style="dark" backgroundColor={colors.palette.neutral[50]} />
 
       {/* Header */}
-      <View className="px-6 py-4 bg-cream">
-        <Text className="text-navy font-display text-3xl font-semibold">
+      <View
+        className="px-6 py-4"
+        style={{ backgroundColor: colors.palette.neutral[50] }}
+      >
+        <Text
+          className="font-display text-3xl font-semibold"
+          style={{ color: colors.palette.neutral[950] }}
+        >
           My Account
         </Text>
       </View>
@@ -115,7 +139,8 @@ export default function AccountScreen() {
           <Pressable
             testID="profile-card-button"
             onPress={handleProfilePress}
-            className="bg-white rounded-xl p-4 shadow-sm active:bg-gray-50"
+            className="rounded-xl p-4 shadow-sm"
+            style={{ backgroundColor: colors.semantic.background.inverse }}
             accessibilityRole="button"
             accessibilityLabel={
               isAuthenticated ? "View profile" : "Sign up or log in"
@@ -124,14 +149,28 @@ export default function AccountScreen() {
             <View className="flex-row items-center">
               {/* Avatar */}
               {isAuthenticated ? (
-                <View className="w-16 h-16 rounded-full bg-gold items-center justify-center mr-4">
-                  <Text className="text-white font-display text-2xl font-semibold">
+                <View
+                  className="w-16 h-16 rounded-full items-center justify-center mr-4"
+                  style={{
+                    backgroundColor: colors.semantic.interactive.default,
+                  }}
+                >
+                  <Text
+                    className="font-display text-2xl font-semibold"
+                    style={{ color: colors.semantic.text.primary }}
+                  >
                     {user?.name.charAt(0) || "U"}
                   </Text>
                 </View>
               ) : (
-                <View className="w-16 h-16 rounded-full bg-gray-200 items-center justify-center mr-4">
-                  <UserCircle size={40} color={colors.muted} />
+                <View
+                  className="w-16 h-16 rounded-full items-center justify-center mr-4"
+                  style={{ backgroundColor: colors.palette.neutral[200] }}
+                >
+                  <UserCircle
+                    size={40}
+                    color={colors.semantic.text.secondary}
+                  />
                 </View>
               )}
 
@@ -139,19 +178,31 @@ export default function AccountScreen() {
               <View className="flex-1">
                 {isAuthenticated ? (
                   <>
-                    <Text className="text-navy font-body text-lg font-semibold">
+                    <Text
+                      className="font-body text-lg font-semibold"
+                      style={{ color: colors.palette.neutral[950] }}
+                    >
                       {user?.name || "User"}
                     </Text>
-                    <Text className="text-muted font-body text-sm mt-1">
+                    <Text
+                      className="font-body text-sm mt-1"
+                      style={{ color: colors.semantic.text.secondary }}
+                    >
                       {user?.email || "email@example.com"}
                     </Text>
                   </>
                 ) : (
                   <>
-                    <Text className="text-navy font-body text-lg font-semibold">
+                    <Text
+                      className="font-body text-lg font-semibold"
+                      style={{ color: colors.palette.neutral[950] }}
+                    >
                       Sign up / Log In
                     </Text>
-                    <Text className="text-muted font-body text-sm mt-1">
+                    <Text
+                      className="font-body text-sm mt-1"
+                      style={{ color: colors.semantic.text.secondary }}
+                    >
                       Save searches, sync saved{"\n"}properties, and more.
                     </Text>
                   </>
@@ -159,36 +210,39 @@ export default function AccountScreen() {
               </View>
 
               {/* Chevron */}
-              <ChevronRight size={24} color={colors.muted} />
+              <ChevronRight size={24} color={colors.semantic.text.secondary} />
             </View>
           </Pressable>
         </View>
 
         {/* Settings Section */}
-        <View className="mx-4 mb-6 bg-white rounded-xl shadow-sm overflow-hidden">
+        <View
+          className="mx-4 mb-6 rounded-xl shadow-sm overflow-hidden"
+          style={{ backgroundColor: colors.semantic.background.inverse }}
+        >
           {renderListItem(
-            <Languages size={20} color={colors.navy} />,
+            <Languages size={20} color={colors.palette.neutral[950]} />,
             "Language",
             "English",
             () => handleItemPress("Language")
           )}
           {renderSeparator()}
           {renderListItem(
-            <Globe size={20} color={colors.navy} />,
+            <Globe size={20} color={colors.palette.neutral[950]} />,
             "Country",
             "United Arab Emirates",
             () => handleItemPress("Country")
           )}
           {renderSeparator()}
           {renderListItem(
-            <Ruler size={20} color={colors.navy} />,
+            <Ruler size={20} color={colors.palette.neutral[950]} />,
             "Measurement system",
             "Imperial",
             () => handleItemPress("Measurement system")
           )}
           {renderSeparator()}
           {renderListItem(
-            <Bell size={20} color={colors.navy} />,
+            <Bell size={20} color={colors.palette.neutral[950]} />,
             "Notifications",
             undefined,
             () => handleItemPress("Notifications")
@@ -196,30 +250,33 @@ export default function AccountScreen() {
         </View>
 
         {/* Tools Section */}
-        <View className="mx-4 mb-6 bg-white rounded-xl shadow-sm overflow-hidden">
+        <View
+          className="mx-4 mb-6 rounded-xl shadow-sm overflow-hidden"
+          style={{ backgroundColor: colors.semantic.background.inverse }}
+        >
           {renderListItem(
-            <Users size={20} color={colors.navy} />,
+            <Users size={20} color={colors.palette.neutral[950]} />,
             "Find an agent",
             undefined,
             () => handleItemPress("Find an agent")
           )}
           {renderSeparator()}
           {renderListItem(
-            <Building2 size={20} color={colors.navy} />,
+            <Building2 size={20} color={colors.palette.neutral[950]} />,
             "Rent vs. Buy calculator",
             undefined,
             () => handleItemPress("Rent vs. Buy calculator")
           )}
           {renderSeparator()}
           {renderListItem(
-            <TrendingUp size={20} color={colors.navy} />,
+            <TrendingUp size={20} color={colors.palette.neutral[950]} />,
             "Home value estimator",
             undefined,
             () => handleItemPress("Home value estimator")
           )}
           {renderSeparator()}
           {renderListItem(
-            <Search size={20} color={colors.navy} />,
+            <Search size={20} color={colors.palette.neutral[950]} />,
             "Find developers",
             undefined,
             () => handleItemPress("Find developers")
@@ -227,23 +284,26 @@ export default function AccountScreen() {
         </View>
 
         {/* Support Section */}
-        <View className="mx-4 mb-6 bg-white rounded-xl shadow-sm overflow-hidden">
+        <View
+          className="mx-4 mb-6 rounded-xl shadow-sm overflow-hidden"
+          style={{ backgroundColor: colors.semantic.background.inverse }}
+        >
           {renderListItem(
-            <Info size={20} color={colors.navy} />,
+            <Info size={20} color={colors.palette.neutral[950]} />,
             "About",
             undefined,
             () => handleItemPress("About")
           )}
           {renderSeparator()}
           {renderListItem(
-            <MessageSquare size={20} color={colors.navy} />,
+            <MessageSquare size={20} color={colors.palette.neutral[950]} />,
             "Rate us",
             undefined,
             () => handleItemPress("Rate us")
           )}
           {renderSeparator()}
           {renderListItem(
-            <HelpCircle size={20} color={colors.navy} />,
+            <HelpCircle size={20} color={colors.palette.neutral[950]} />,
             "Need help?",
             undefined,
             () => handleItemPress("Need help")
@@ -261,9 +321,9 @@ export default function AccountScreen() {
               onPress={handleLogout}
               accessibilityLabel="Log out"
               styleOverrides={{
-                textColor: colors.red,
-                backgroundColor: colors.white,
-                borderColor: colors.cream,
+                textColor: colors.semantic.text.error,
+                backgroundColor: colors.semantic.text.primary,
+                borderColor: colors.palette.neutral[50],
               }}
             />
           ) : (

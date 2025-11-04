@@ -263,7 +263,7 @@ export default function PriceRangeModal({
       maxHeight={0.8} // Need more space for slider and inputs
       header={
         <View className="flex-row justify-between items-center">
-          <Text className="text-xl font-semibold text-navy">
+          <Text className="text-xl font-semibold" style={{ color: colors.palette.neutral[950] }}>
             Price Range (AED)
           </Text>
           <TouchableOpacity
@@ -271,7 +271,7 @@ export default function PriceRangeModal({
             className="p-2 -mr-2"
             accessibilityLabel="Close price filter"
           >
-            <X size={24} color={colors.gray} />
+            <X size={24} color={colors.palette.neutral[500]} />
           </TouchableOpacity>
         </View>
       }
@@ -312,20 +312,21 @@ export default function PriceRangeModal({
           minMarkerOverlapDistance={30}
           customMarker={() => (
             <View
-              className="w-6 h-6 bg-white rounded-full shadow-lg"
+              className="w-6 h-6 rounded-full shadow-lg"
               style={{
+                backgroundColor: colors.semantic.background.inverse,
                 borderWidth: 4,
-                borderColor: colors.gold,
+                borderColor: colors.semantic.interactive.default,
               }}
             />
           )}
           trackStyle={{
             height: 4,
-            backgroundColor: colors["gray-200"],
+            backgroundColor: colors.palette.neutral[200],
             borderRadius: 2,
           }}
           selectedStyle={{
-            backgroundColor: colors.gold,
+            backgroundColor: colors.semantic.interactive.default,
             height: 4,
             borderRadius: 2,
           }}
@@ -336,10 +337,10 @@ export default function PriceRangeModal({
           markerStyle={{
             height: 24,
             width: 24,
-            backgroundColor: colors.cream,
-            borderColor: colors.gold,
+            backgroundColor: colors.palette.neutral[50],
+            borderColor: colors.semantic.interactive.default,
             borderWidth: 4,
-            shadowColor: colors.black,
+            shadowColor: "#000000",
             shadowOffset: { width: 0, height: 2 },
             shadowOpacity: 0.25,
             shadowRadius: 3.84,
@@ -373,17 +374,17 @@ export default function PriceRangeModal({
             className="rounded-lg px-4 py-3 text-center"
             style={{
               borderWidth: 1,
-              borderColor: isMinInputFocused ? colors.blue : colors["gray-300"],
+              borderColor: isMinInputFocused ? colors.semantic.border.focused : colors.palette.neutral[300],
             }}
             keyboardType="numeric"
             returnKeyType="done"
             placeholder="No min."
-            placeholderTextColor={colors["gray-400"]}
+            placeholderTextColor={colors.palette.neutral[400]}
           />
         </View>
 
         <View className="justify-center">
-          <Text className="text-gray-500 text-lg">—</Text>
+          <Text className="text-lg" style={{ color: colors.palette.neutral[500] }}>—</Text>
         </View>
 
         <View className="flex-1 ml-4">
@@ -401,12 +402,12 @@ export default function PriceRangeModal({
             className="rounded-lg px-4 py-3 text-center"
             style={{
               borderWidth: 1,
-              borderColor: isMaxInputFocused ? colors.blue : colors["gray-300"],
+              borderColor: isMaxInputFocused ? colors.semantic.border.focused : colors.palette.neutral[300],
             }}
             keyboardType="numeric"
             returnKeyType="done"
             placeholder="No max."
-            placeholderTextColor={colors["gray-400"]}
+            placeholderTextColor={colors.palette.neutral[400]}
           />
         </View>
       </View>

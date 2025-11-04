@@ -66,36 +66,36 @@ export default function BrokerButton({
       case "selection-dark":
         // Selection buttons on dark screens (main screen filters)
         return {
-          borderColor: selected ? colors.gold : colors.muted,
+          borderColor: selected ? colors.semantic.interactive.default : colors.semantic.text.secondary,
           backgroundColor: "transparent",
-          textColor: selected ? colors.gold : colors.muted,
+          textColor: selected ? colors.semantic.interactive.default : colors.semantic.text.secondary,
           borderRadius: 8,
         };
 
       case "selection-light":
         // Selection buttons on light screens (cities, areas in modals)
         return {
-          borderColor: colors.gold,
-          backgroundColor: selected ? colors.muted : "transparent",
-          textColor: selected ? colors.cream : colors.gold,
+          borderColor: colors.semantic.interactive.default,
+          backgroundColor: selected ? colors.semantic.text.secondary : "transparent",
+          textColor: selected ? colors.palette.neutral[50] : colors.semantic.interactive.default,
           borderRadius: 8,
         };
 
       case "selection-secondary":
         // Secondary selection buttons - borderless when not selected, gold border when selected
         return {
-          borderColor: selected ? colors.gold : "transparent",
-          backgroundColor: colors["gold-alpha"],
-          textColor: colors.gold,
+          borderColor: selected ? colors.semantic.interactive.default : "transparent",
+          backgroundColor: colors.semantic.surface.selected,
+          textColor: colors.semantic.interactive.default,
           borderRadius: 12,
         };
 
       case "action-primary":
         // Primary actions (Apply, Save, Show X properties)
         return {
-          borderColor: colors.gold,
-          backgroundColor: colors.gold,
-          textColor: colors.cream,
+          borderColor: colors.semantic.interactive.default,
+          backgroundColor: colors.semantic.interactive.default,
+          textColor: colors.palette.neutral[50],
           borderRadius: 8,
         };
 
@@ -104,15 +104,15 @@ export default function BrokerButton({
         return {
           borderColor: "transparent",
           backgroundColor: "transparent",
-          textColor: colors.gold,
+          textColor: colors.semantic.interactive.default,
           borderRadius: 8,
         };
 
       default:
         return {
-          borderColor: colors.muted,
+          borderColor: colors.semantic.text.secondary,
           backgroundColor: "transparent",
-          textColor: colors.muted,
+          textColor: colors.semantic.text.secondary,
           borderRadius: 8,
         };
     }

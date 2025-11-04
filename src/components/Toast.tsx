@@ -57,12 +57,15 @@ export default function Toast({
       }}
     >
       <View
-        className="bg-gray-800 rounded-2xl px-6 py-4 shadow-lg"
+        className="rounded-2xl px-6 py-4 shadow-lg"
         style={{
-          backgroundColor: colors.navy,
+          backgroundColor: colors.palette.neutral[950],
         }}
       >
-        <Text className="text-white font-body text-base text-center">
+        <Text
+          className="font-body text-base text-center"
+          style={{ color: colors.semantic.text.primary }}
+        >
           {message}
         </Text>
       </View>

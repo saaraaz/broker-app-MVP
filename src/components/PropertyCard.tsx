@@ -71,8 +71,11 @@ const PropertyCard = memo(
     return (
       <View
         testID={testID}
-        className="mb-4 mx-4 bg-slate rounded-xl overflow-hidden border border-gold-alpha"
+        className="mb-4 mx-4 rounded-xl overflow-hidden"
         style={{
+          backgroundColor: colors.semantic.surface.default,
+          borderWidth: 1,
+          borderColor: colors.semantic.surface.selected,
           shadowColor: "#000",
           shadowOpacity: 0.25,
           shadowRadius: 12,
@@ -122,7 +125,10 @@ const PropertyCard = memo(
                   className="bg-black/40 rounded-full items-center justify-center"
                   style={{ minWidth: 36, minHeight: 36 }}
                 >
-                  <MoreHorizontal color={colors.cream} size={24} />
+                  <MoreHorizontal
+                    color={colors.palette.neutral[50]}
+                    size={24}
+                  />
                 </Pressable>
               </View>
             )}
@@ -139,25 +145,36 @@ const PropertyCard = memo(
               style={{ minWidth: 36, minHeight: 36 }}
             >
               <Heart
-                color={isSaved ? colors.gold : colors.cream}
+                color={
+                  isSaved
+                    ? colors.semantic.interactive.default
+                    : colors.palette.neutral[50]
+                }
                 size={24}
-                fill={isSaved ? colors.red : "transparent"}
+                fill={isSaved ? colors.semantic.text.error : "transparent"}
               />
             </Pressable>
           </View>
 
           {/* Agent Avatar */}
           <View
-            className="absolute bottom-1 left-3 w-12 h-12 bg-white rounded-full items-center justify-center"
+            className="absolute bottom-1 left-3 w-12 h-12 rounded-full items-center justify-center"
             style={{
+              backgroundColor: colors.semantic.background.inverse,
               zIndex: 3,
               borderWidth: 2,
               borderColor: "white",
               transform: [{ translateY: 8 }],
             }}
           >
-            <View className="w-10 h-10 bg-gold rounded-full items-center justify-center">
-              <Text className="text-white text-sm font-body font-semibold">
+            <View
+              className="w-10 h-10 rounded-full items-center justify-center"
+              style={{ backgroundColor: colors.semantic.interactive.default }}
+            >
+              <Text
+                className="text-sm font-body font-semibold"
+                style={{ color: colors.semantic.text.primary }}
+              >
                 {property.agent.name.charAt(0)}
               </Text>
             </View>
@@ -170,7 +187,10 @@ const PropertyCard = memo(
               style={{ zIndex: 3 }}
             >
               <Camera size={12} color="white" />
-              <Text className="text-white text-xs font-body ml-1">
+              <Text
+                className="text-xs font-body ml-1"
+                style={{ color: colors.semantic.text.primary }}
+              >
                 {currentImageIndex + 1}/{property.images.length}
               </Text>
             </View>
@@ -185,9 +205,13 @@ const PropertyCard = memo(
               {property.images.map((_, index) => (
                 <View
                   key={index}
-                  className={`w-2 h-2 rounded-full mx-1 ${
-                    index === currentImageIndex ? "bg-white" : "bg-white/40"
-                  }`}
+                  className="w-2 h-2 rounded-full mx-1"
+                  style={{
+                    backgroundColor:
+                      index === currentImageIndex
+                        ? colors.semantic.text.primary
+                        : colors.semantic.text.primary + "66", // 40% opacity
+                  }}
                 />
               ))}
             </View>
@@ -199,11 +223,17 @@ const PropertyCard = memo(
           {/* Left side - Agent info */}
           <View className="flex-1">
             {property.agent.isSuperAgent && (
-              <Text className="text-muted text-xs font-body uppercase mb-1">
+              <Text
+                className="text-xs font-body uppercase mb-1"
+                style={{ color: colors.semantic.text.secondary }}
+              >
                 SUPERAGENT
               </Text>
             )}
-            <Text className="text-cream text-sm font-body">
+            <Text
+              className="text-sm font-body"
+              style={{ color: colors.palette.neutral[50] }}
+            >
               {property.agent.name}
             </Text>
           </View>
@@ -211,9 +241,17 @@ const PropertyCard = memo(
           {/* Right side - Premium & Listed info */}
           <View className="items-end">
             {property.isPremium && (
-              <Text className="text-gold text-xs font-body mb-1">Premium</Text>
+              <Text
+                className="text-xs font-body mb-1"
+                style={{ color: colors.semantic.interactive.default }}
+              >
+                Premium
+              </Text>
             )}
-            <Text className="text-muted text-xs font-body">
+            <Text
+              className="text-xs font-body"
+              style={{ color: colors.semantic.text.secondary }}
+            >
               Listed {property.listedDaysAgo} day
               {property.listedDaysAgo !== 1 ? "s" : ""} ago
             </Text>
@@ -221,7 +259,10 @@ const PropertyCard = memo(
         </View>
 
         {/* Separator Line */}
-        <View className="mx-4 h-px bg-gray-300" />
+        <View
+          className="mx-4 h-px"
+          style={{ backgroundColor: colors.palette.neutral[300] }}
+        />
 
         {/* Content */}
         <Pressable
@@ -237,7 +278,8 @@ const PropertyCard = memo(
           <View className="p-4">
             {/* Property Type */}
             <Text
-              className="text-muted text-sm font-body mb-2"
+              className="text-sm font-body mb-2"
+              style={{ color: colors.semantic.text.secondary }}
               accessibilityRole="text"
             >
               {property.propertyType}
@@ -245,7 +287,8 @@ const PropertyCard = memo(
 
             {/* Price */}
             <Text
-              className="text-gold text-xl font-heading mb-3"
+              className="text-xl font-heading mb-3"
+              style={{ color: colors.semantic.interactive.default }}
               accessibilityRole="text"
             >
               {formatPrice(property.priceAED)}
@@ -253,9 +296,10 @@ const PropertyCard = memo(
 
             {/* Location */}
             <View className="flex-row items-center mb-4">
-              <MapPin color={colors.muted} size={16} />
+              <MapPin color={colors.semantic.text.secondary} size={16} />
               <Text
-                className="text-muted text-sm font-body ml-2"
+                className="text-sm font-body ml-2"
+                style={{ color: colors.semantic.text.secondary }}
                 accessibilityRole="text"
               >
                 {property.address.streetAddress}, {property.address.area}
@@ -266,24 +310,33 @@ const PropertyCard = memo(
             <View className="flex-row items-center space-x-6 gap-4">
               {/* Beds */}
               <View className="flex-row items-center">
-                <Bed color={colors.muted} size={16} />
-                <Text className="text-muted text-sm font-body ml-1">
+                <Bed color={colors.semantic.text.secondary} size={16} />
+                <Text
+                  className="text-sm font-body ml-1"
+                  style={{ color: colors.semantic.text.secondary }}
+                >
                   {property.beds}
                 </Text>
               </View>
 
               {/* Baths */}
               <View className="flex-row items-center">
-                <Bath color={colors.muted} size={16} />
-                <Text className="text-muted text-sm font-body ml-1">
+                <Bath color={colors.semantic.text.secondary} size={16} />
+                <Text
+                  className="text-sm font-body ml-1"
+                  style={{ color: colors.semantic.text.secondary }}
+                >
                   {property.baths}
                 </Text>
               </View>
 
               {/* Size */}
               <View className="flex-row items-center">
-                <Square color={colors.muted} size={16} />
-                <Text className="text-muted text-sm font-body ml-1">
+                <Square color={colors.semantic.text.secondary} size={16} />
+                <Text
+                  className="text-sm font-body ml-1"
+                  style={{ color: colors.semantic.text.secondary }}
+                >
                   {formatSize(property.sizeSqft)}
                 </Text>
               </View>

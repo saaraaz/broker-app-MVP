@@ -44,12 +44,12 @@ export default function ListOptionsModal({
         <Pressable
           testID="rename-list-option"
           onPress={handleRename}
-          className="flex-row items-center px-4 py-3 active:bg-gray-50"
+          className="flex-row items-center px-4 py-3"
           accessibilityRole="button"
           accessibilityLabel="Rename list"
         >
           <Edit2 size={20} color={colors.navy} />
-          <Text className="flex-1 text-navy font-body text-base ml-3">
+          <Text className="flex-1 font-body text-base ml-3" style={{ color: colors.palette.neutral[950] }}>
             Rename list
           </Text>
         </Pressable>
@@ -58,11 +58,11 @@ export default function ListOptionsModal({
         <Pressable
           testID="delete-list-option"
           onPress={handleDelete}
-          className="flex-row items-center px-4 py-3 active:bg-gray-50"
+          className="flex-row items-center px-4 py-3"
           accessibilityRole="button"
           accessibilityLabel="Delete list"
         >
-          <Trash2 size={20} color={colors.red} />
+          <Trash2 size={20} color={colors.semantic.text.error} />
           <Text className="flex-1 text-red font-body text-base ml-3">
             Delete list
           </Text>

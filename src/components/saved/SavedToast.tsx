@@ -16,7 +16,7 @@ export default function SavedToast({
   if (!property) return null;
 
   return (
-    <View className="absolute bottom-20 left-4 right-4 bg-gray-800 rounded-lg p-4 flex-row items-center shadow-lg">
+    <View className="absolute bottom-20 left-4 right-4 rounded-lg p-4 flex-row items-center shadow-lg" style={{ backgroundColor: colors.palette.neutral[800] }}>
       {/* Property thumbnail */}
       <Image
         source={{ uri: property.images[0] }}

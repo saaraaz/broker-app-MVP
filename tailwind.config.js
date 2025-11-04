@@ -4,33 +4,51 @@ module.exports = {
   content: ["./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      colors: {
-        navy: "#08172a", // Dark backgrounds, primary text on light
-        slate: "#1A2332", // Cards/modals on dark screens
-        "gold-alpha": "#cda75933", // Chips/selected states
-        cream: "#F8F5F2", // Light backgrounds, primary text on dark
-        white: "#FFFFFF", // Pure white
-        gold: "#cda759", // Primary brand accent
-        muted: "#A49E8E", // Secondary text, subtle borders
-        gray: "#6B7280", // Secondary text (alias for gray-500)
-        blue: "#3B82F6", // Focus states, links
-        red: "#EF4444", // Errors, warnings
-        "gray-100": "#F3F4F6", // Very light backgrounds
-        "gray-200": "#E5E7EB", // Subtle backgrounds
-        "gray-300": "#D1D5DB", // Input borders
-        "gray-400": "#9CA3AF", // Placeholder text
-        "gray-500": "#6B7280", // Secondary text
-        "gray-600": "#4B5563", // Medium dark text
-        "gray-800": "#1f2937", // Dark text for hot offer tags
-        green: "#25D366", // Verified tags background
-        "tag-beige": "#E5D1B8", // General tags background
-        black: "#000000", // Pure black, shadows
-      },
       // System fonts for optimal cross-platform performance
       fontFamily: {
         // React Native defaults to system fonts (San Francisco on iOS, Roboto on Android)
         heading: ["System"],
         body: ["System"],
+        mono: ["monospace"],
+      },
+      // Font sizes matching typography.fontSizes
+      fontSize: {
+        xs: "12px",
+        sm: "14px",
+        base: "16px",
+        lg: "18px",
+        xl: "20px",
+        "2xl": "24px",
+        "3xl": "30px",
+        "4xl": "36px",
+        "5xl": "48px",
+      },
+      // Spacing matching spacing system (8pt grid)
+      spacing: {
+        0: "0px",
+        1: "4px",
+        2: "8px",
+        3: "12px",
+        4: "16px",
+        5: "20px",
+        6: "24px",
+        8: "32px",
+        10: "40px",
+        12: "48px",
+        16: "64px",
+        20: "80px",
+        24: "96px",
+      },
+      // Border radius matching radius system
+      borderRadius: {
+        none: "0",
+        sm: "4px",
+        DEFAULT: "8px",
+        md: "12px",
+        lg: "16px",
+        xl: "24px",
+        "2xl": "32px",
+        full: "9999px",
       },
     },
   },

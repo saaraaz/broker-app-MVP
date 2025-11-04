@@ -164,10 +164,10 @@ export default function ListDetailScreen() {
 
   if (!currentList) {
     return (
-      <SafeAreaView className="flex-1 bg-white">
+      <SafeAreaView className="flex-1" style={{ backgroundColor: colors.semantic.background.inverse }}>
         <StatusBar style="dark" backgroundColor={colors.white} />
         <View className="flex-1 items-center justify-center">
-          <Text className="text-gray-500 font-body">List not found</Text>
+          <Text className="font-body" style={{ color: colors.palette.neutral[500] }}>List not found</Text>
         </View>
       </SafeAreaView>
     );
@@ -191,11 +191,11 @@ export default function ListDetailScreen() {
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <SafeAreaView className="flex-1" style={{ backgroundColor: colors.semantic.background.inverse }}>
       <StatusBar style="dark" backgroundColor={colors.white} />
 
       {/* Header - Similar to empty-list.tsx */}
-      <View className="px-4 py-4 bg-white">
+      <View className="px-4 py-4" style={{ backgroundColor: colors.semantic.background.inverse }}>
         <View className="flex-row items-center justify-between">
           <BrokerButton
             testID="back-button"
@@ -210,7 +210,7 @@ export default function ListDetailScreen() {
               paddingY: 0,
             }}
           />
-          <Text className="text-gray-800 font-display text-xl font-semibold">
+          <Text className="font-display text-xl font-semibold" style={{ color: colors.palette.neutral[800] }}>
             {currentList?.name || listName}
           </Text>
           <View ref={menuButtonRef}>
@@ -227,7 +227,7 @@ export default function ListDetailScreen() {
       </View>
 
       {/* Content Area - Similar to empty-list.tsx structure */}
-      <View className="flex-1 bg-cream">
+      <View className="flex-1" style={{ backgroundColor: colors.palette.neutral[50] }}>
         {/* Sort Button */}
         <View className="flex-row justify-end px-4 pt-4 pb-4">
           <View ref={sortButtonRef}>
@@ -246,10 +246,10 @@ export default function ListDetailScreen() {
         {/* Properties List */}
         {sortedProperties.length === 0 ? (
           <View className="flex-1 items-center justify-center px-8">
-            <Text className="text-gray-500 font-body text-lg text-center">
+            <Text className="font-body text-lg text-center" style={{ color: colors.palette.neutral[500] }}>
               No properties saved yet
             </Text>
-            <Text className="text-gray-400 font-body text-base text-center mt-2">
+            <Text className="font-body text-base text-center mt-2" style={{ color: colors.palette.neutral[400] }}>
               Start browsing to save your favorite properties
             </Text>
           </View>

@@ -107,13 +107,13 @@ export default function PropertyTypeModal({
       maxHeight={0.8}
       header={
         <View className="flex-row justify-between items-center">
-          <Text className="text-xl font-semibold text-navy">Property Type</Text>
+          <Text className="text-xl font-semibold" style={{ color: colors.palette.neutral[950] }}>Property Type</Text>
           <TouchableOpacity
             onPress={onClose}
             className="p-2 -mr-2"
             accessibilityLabel="Close property type filter"
           >
-            <X size={24} color={colors.gray} />
+            <X size={24} color={colors.palette.neutral[500]} />
           </TouchableOpacity>
         </View>
       }

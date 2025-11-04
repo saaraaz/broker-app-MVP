@@ -91,13 +91,13 @@ export default function CategoryModal({
       onClose={onClose}
       header={
         <View className="flex-row justify-between items-center">
-          <Text className="text-xl font-semibold text-navy">Category</Text>
+          <Text className="text-xl font-semibold" style={{ color: colors.palette.neutral[950] }}>Category</Text>
           <TouchableOpacity
             onPress={onClose}
             className="p-2 -mr-2"
             accessibilityLabel="Close category filter"
           >
-            <X size={24} color={colors.gray} />
+            <X size={24} color={colors.palette.neutral[500]} />
           </TouchableOpacity>
         </View>
       }
@@ -125,7 +125,7 @@ export default function CategoryModal({
 
       {/* Commercial Properties Toggle */}
       <View className="flex-row justify-between items-center">
-        <Text className="text-base font-medium text-navy">
+        <Text className="text-base font-medium" style={{ color: colors.palette.neutral[950] }}>
           View commercial properties only
         </Text>
         <Switch
@@ -133,10 +133,10 @@ export default function CategoryModal({
           value={tempViewCommercialOnly}
           onValueChange={setTempViewCommercialOnly}
           trackColor={{
-            false: colors["gray-300"],
-            true: colors["gold-alpha"],
+            false: colors.palette.neutral[300],
+            true: colors.semantic.surface.selected,
           }}
-          thumbColor={tempViewCommercialOnly ? colors.gold : colors.white}
+          thumbColor={tempViewCommercialOnly ? colors.semantic.interactive.default : colors.semantic.text.primary}
           disabled={true} // Disabled for now as requested
           accessibilityLabel="Toggle commercial properties only"
         />

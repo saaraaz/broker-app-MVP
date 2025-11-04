@@ -29,11 +29,11 @@ export default function TabsLayout() {
       initialRouteName="search/index"
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.gold,
-        tabBarInactiveTintColor: colors.muted,
+        tabBarActiveTintColor: colors.semantic.interactive.default,
+        tabBarInactiveTintColor: colors.semantic.text.secondary,
         tabBarStyle: {
-          backgroundColor: colors.navy,
-          borderTopColor: colors.slate,
+          backgroundColor: colors.palette.neutral[950],
+          borderTopColor: colors.semantic.surface.default,
         },
       }}
     >

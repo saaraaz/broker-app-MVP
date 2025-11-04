@@ -16,7 +16,7 @@ export default function RecentSearches({
 }: RecentSearchesProps) {
   return (
     <View className="px-4 pb-6">
-      <Text className="text-gray-800 font-body text-lg font-semibold mb-4">
+      <Text className="font-body text-lg font-semibold mb-4" style={{ color: colors.palette.neutral[800] }}>
         Recent searches
       </Text>
 
@@ -31,9 +31,9 @@ export default function RecentSearches({
         accessibilityRole="button"
         accessibilityLabel="Search Dubai"
       >
-        <MapPin size={20} color={colors.muted} />
+        <MapPin size={20} color={colors.semantic.text.secondary} />
         <View className="ml-3">
-          <Text className="text-gray-800 font-body text-base">Dubai</Text>
+          <Text className="font-body text-base" style={{ color: colors.palette.neutral[800] }}>Dubai</Text>
         </View>
       </Pressable>
 
@@ -47,12 +47,12 @@ export default function RecentSearches({
         accessibilityRole="button"
         accessibilityLabel="Search Downtown Dubai"
       >
-        <MapPin size={20} color={colors.muted} />
+        <MapPin size={20} color={colors.semantic.text.secondary} />
         <View className="ml-3">
-          <Text className="text-gray-800 font-body text-base">
+          <Text className="font-body text-base" style={{ color: colors.palette.neutral[800] }}>
             Downtown Dubai
           </Text>
-          <Text className="text-gray-500 font-body text-sm">Dubai</Text>
+          <Text className="font-body text-sm" style={{ color: colors.palette.neutral[500] }}>Dubai</Text>
         </View>
       </Pressable>
     </View>

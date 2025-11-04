@@ -139,8 +139,9 @@ export default function ModalLayout({
               accessible={false}
             />
             <View
-              className="bg-white rounded-2xl"
+              className="rounded-2xl"
               style={{
+                backgroundColor: colors.semantic.background.inverse,
                 maxHeight: SCREEN_HEIGHT * 0.6,
                 width: anchorPosition ? 300 : "100%", // Fixed width when anchored, full width when centered
                 maxWidth: 300,
@@ -149,11 +150,11 @@ export default function ModalLayout({
             >
               {/* Header - Dropdown Style */}
               {showHeader && (header || title) && (
-                <View className="px-6 py-4 bg-white rounded-t-2xl">
+                <View className="px-6 py-4 rounded-t-2xl" style={{ backgroundColor: colors.semantic.background.inverse }}>
                   {header ||
                     (title && (
                       <View className="flex-row justify-between items-center">
-                        <Text className="text-xl font-display text-navy">
+                        <Text className="text-xl font-display" style={{ color: colors.palette.neutral[950] }}>
                           {title}
                         </Text>
                         <Pressable
@@ -167,7 +168,7 @@ export default function ModalLayout({
                           accessibilityRole="button"
                           accessibilityLabel="Close modal"
                         >
-                          <X size={24} color={colors.muted} />
+                          <X size={24} color={colors.semantic.text.secondary} />
                         </Pressable>
                       </View>
                     ))}
@@ -176,7 +177,7 @@ export default function ModalLayout({
 
               {/* Content Area */}
               <View
-                className={`bg-white ${
+                className={`${
                   !showHeader && !showFooter
                     ? "rounded-2xl"
                     : !showHeader && showFooter
@@ -185,6 +186,7 @@ export default function ModalLayout({
                     ? "rounded-b-2xl"
                     : ""
                 }`}
+                style={{ backgroundColor: colors.semantic.background.inverse }}
               >
                 <ScrollView
                   contentContainerStyle={{
@@ -201,7 +203,7 @@ export default function ModalLayout({
 
               {/* Footer - Only show if showFooter is true */}
               {showFooter && showResultsButton && (
-                <View className="px-6 py-6 bg-white rounded-b-2xl">
+                <View className="px-6 py-6 rounded-b-2xl" style={{ backgroundColor: colors.semantic.background.inverse }}>
                   <View className="flex-row justify-between items-center">
                     {clearButton ? (
                       <BrokerButton
@@ -254,8 +256,9 @@ export default function ModalLayout({
               accessible={false}
             />
             <View
-              className="bg-white rounded-t-3xl"
+              className="rounded-t-3xl"
               style={{
+                backgroundColor: colors.semantic.background.inverse,
                 maxHeight: SCREEN_HEIGHT * maxHeight,
                 display: "flex",
                 flexDirection: "column",
@@ -263,11 +266,11 @@ export default function ModalLayout({
             >
               {/* Header - Bottom Sheet Style */}
               {showHeader && (header || title) && (
-                <View className="px-6 py-4 bg-white rounded-t-3xl">
+                <View className="px-6 py-4 rounded-t-3xl" style={{ backgroundColor: colors.semantic.background.inverse }}>
                   {header ||
                     (title && (
                       <View className="flex-row justify-between items-center">
-                        <Text className="text-xl font-display text-navy">
+                        <Text className="text-xl font-display" style={{ color: colors.palette.neutral[950] }}>
                           {title}
                         </Text>
                         <Pressable
@@ -281,7 +284,7 @@ export default function ModalLayout({
                           accessibilityRole="button"
                           accessibilityLabel="Close modal"
                         >
-                          <X size={24} color={colors.muted} />
+                          <X size={24} color={colors.semantic.text.secondary} />
                         </Pressable>
                       </View>
                     ))}
@@ -290,7 +293,7 @@ export default function ModalLayout({
 
               {/* Content Area */}
               <View
-                className={`bg-cream ${
+                className={`${
                   // Apply rounded corners based on which sections are visible
                   !showHeader && !showFooter
                     ? "rounded-3xl"
@@ -300,6 +303,7 @@ export default function ModalLayout({
                     ? "rounded-b-3xl"
                     : "" // No rounding if both header and footer are present
                 }`}
+                style={{ backgroundColor: colors.palette.neutral[50] }}
               >
                 <ScrollView
                   contentContainerStyle={{
@@ -322,7 +326,7 @@ export default function ModalLayout({
 
               {/* Footer - Only show if showFooter is true */}
               {showFooter && showResultsButton && (
-                <View className="px-6 py-6 mb-4 bg-white">
+                <View className="px-6 py-6 mb-4" style={{ backgroundColor: colors.semantic.background.inverse }}>
                   <View className="flex-row justify-between items-center">
                     {clearButton ? (
                       <BrokerButton

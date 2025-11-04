@@ -240,7 +240,7 @@ export default function AmenitiesModal({
       <View className="mb-6">
         <View className="flex-row items-center mb-3">
           {icon && <View className="mr-2">{icon}</View>}
-          <Text className="text-lg font-semibold text-navy">{title}</Text>
+          <Text className="text-lg font-semibold" style={{ color: colors.palette.neutral[950] }}>{title}</Text>
         </View>
         <View className="flex-row flex-wrap gap-2">
           {amenities.map((amenity) => (
@@ -265,31 +265,32 @@ export default function AmenitiesModal({
         className="flex-1"
         behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
-        <SafeAreaView className="flex-1 bg-white">
+        <SafeAreaView className="flex-1" style={{ backgroundColor: colors.semantic.background.inverse }}>
           {/* Header */}
-          <View className="px-6 py-4 bg-white">
+          <View className="px-6 py-4" style={{ backgroundColor: colors.semantic.background.inverse }}>
             {/* Header with title and close button */}
             <View className="flex-row justify-between items-center mb-4">
-              <Text className="text-xl font-semibold text-navy">Amenities</Text>
+              <Text className="text-xl font-semibold" style={{ color: colors.palette.neutral[950] }}>Amenities</Text>
               <TouchableOpacity
                 onPress={onClose}
                 className="p-2 -mr-2"
                 accessibilityLabel="Close amenities filter"
               >
-                <X size={24} color={colors.gray} />
+                <X size={24} color={colors.palette.neutral[500]} />
               </TouchableOpacity>
             </View>
 
             {/* Search Input with Cancel Button */}
             <View className="flex-row items-center gap-2">
-              <View className="flex-row items-center rounded-lg px-4 py-3 border bg-white border-gray-300 flex-1">
-                <Search size={20} color={colors.muted} />
+              <View className="flex-row items-center rounded-lg px-4 py-3 flex-1" style={{ backgroundColor: colors.semantic.background.inverse, borderWidth: 1, borderColor: colors.palette.neutral[300] }}>
+                <Search size={20} color={colors.semantic.text.secondary} />
                 <TextInput
                   testID="amenities-search-input"
                   ref={searchInputRef}
-                  className="flex-1 ml-3 text-gray-800 font-body text-base"
+                  className="flex-1 ml-3 font-body text-base"
+                  style={{ color: colors.palette.neutral[800] }}
                   placeholder="Search amenities..."
-                  placeholderTextColor={colors.muted}
+                  placeholderTextColor={colors.semantic.text.secondary}
                   value={searchQuery}
                   onChangeText={setSearchQuery}
                   onFocus={handleSearchFocus}
@@ -314,7 +315,8 @@ export default function AmenitiesModal({
 
           {/* Content Area - Scrollable */}
           <ScrollView
-            className="flex-1 bg-cream"
+            className="flex-1"
+            style={{ backgroundColor: colors.palette.neutral[50] }}
             contentContainerStyle={{
               paddingHorizontal: 24,
               paddingTop: 20,
@@ -353,7 +355,7 @@ export default function AmenitiesModal({
                 (arr) => arr.length === 0
               ) && (
                 <View className="py-8 items-center">
-                  <Text className="text-gray-500 text-center">
+                  <Text className="text-center" style={{ color: colors.palette.neutral[500] }}>
                     No amenities found for "{searchQuery}"
                   </Text>
                 </View>
@@ -361,7 +363,7 @@ export default function AmenitiesModal({
           </ScrollView>
 
           {/* Footer */}
-          <View className="px-6 py-6 bg-white">
+          <View className="px-6 py-6" style={{ backgroundColor: colors.semantic.background.inverse }}>
             <View className="flex-row justify-between items-center">
               {/* Clear button - shown if there are selections */}
               {hasAnySelection ? (
